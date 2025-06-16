@@ -8,8 +8,6 @@ const path = require('node:path');
 
 client.commands = new Collection();
 
-client.commands = new Collection();
-
 const foldersPath = path.join(__dirname, 'commands');
 const commandFolders = fs.readdirSync(foldersPath);
 
