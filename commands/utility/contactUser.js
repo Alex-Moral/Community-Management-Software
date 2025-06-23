@@ -10,9 +10,15 @@ console.log('contactUser.js Loaded!');
 module.exports = {
 	data: new SlashCommandBuilder()
 		.setName('log-contact')
-		.setDescription('Log your DMs!'),
+		.setDescription('Log your DMs!')
+		.addUserOption(option =>
+			option.setName('user')
+				.setDescription(`The user you DM'd`)
+				.setRequired(true)
+	),
 	execute(interaction) {
+		const user = interaction.options.getUser('user');
 		console.log('contactUser.js executed');
-		interaction.reply('It worked!');
+		interaction.reply(`You DM'd ${interaction.options.getUser('user')}`);
 	},
 };
