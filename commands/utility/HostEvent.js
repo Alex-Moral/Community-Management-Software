@@ -43,7 +43,7 @@ module.exports = {
                 attendeeIds.push(userId);
             }
 
-            //adds `Attendees: ` to the string the loads in each user's @
+            //adds `Attendees: ` to the string and then loads in each user's @
             EventMessage += `Attendees: `;
             for (const userId of attendeeIds) EventMessage += `<@${userId}> `;
             EventMessage += `\n\n`;
