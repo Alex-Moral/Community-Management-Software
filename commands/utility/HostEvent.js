@@ -17,39 +17,82 @@ module.exports = {
     option.setName('attendees')
         .setDescription('mention users who attended (@user1 @user2)')
         .setRequired(true))
+    
+    //game option
+    
+    .addStringOption(option =>
+    option.setName('co-hosts')
+        .setDescription('people who helped you host')
+        .setRequired(false))
+
+    .addStringOption(option =>
+    option.setName('visitors')
+        .setDescription('people who were in vc, but didnt join the event')
+        .setRequired(false))
 
     .addAttachmentOption(option =>
         option.setName('image')
-        .setDescription('picture from the event')
+        .setDescription('add a picture from the event')
+        .setRequired(false))
+
+    .addStringOption(option =>
+    option.setName('image-url')
+        .setDescription('add a picture url from the event')
+        .setRequired(false))
+
+    .addStringOption(option =>
+    option.setName('notes')
+        .setDescription('any extra information you would like to add')
         .setRequired(false)),
 
 	async execute(interaction) {
         const Title = interaction.options.getString('title');
         const Host = interaction.user.id;
+        const CoHost = interaction.options.getString('co-hosts');
         const Attendees = interaction.options.getString('attendees');
+        const Visitors = interaction.options.getString('visitors');
+        const Notes = interaction.options.getString('notes');
         const Image = interaction.options.getAttachment('image');
+        const ImageURL = interaction.options.getString('image-url');
+        const userMentionRegex = /<@!?(\d+)>/g;
+        let match;
 
+        //sets title and host into the string
         let EventMessage = `${Title}\nHost: <@${Host}>\n`;
 
-        //probably a better way to do this
-        if(Attendees) {
-            const userMentionRegex = /<@!?(\d+)>/g;
-            const attendeeIds = [];
-            let match;
+        if(CoHost) {
+            EventMessage += `Co-Hosts: `
 
-            //push eacher user ID into the array
-            while ((match = userMentionRegex.exec(Attendees)) !== null) {
-                const userId = match[1];
-                attendeeIds.push(userId);
+            //push each @userID into the EventMessage
+            while ((match = userMentionRegex.exec(CoHost)) !== null) {
+                const userId = match[0];
+                EventMessage += `${userId} `;
             }
-
-            //adds `Attendees: ` to the string and then loads in each user's @
-            EventMessage += `Attendees: `;
-            for (const userId of attendeeIds) EventMessage += `<@${userId}> `;
-            EventMessage += `\n\n`;
+            EventMessage += `\n`;
         }
 
-        if(Image) EventMessage += `${Image.url}`;
+        //Attendees
+        //push each @userID into the EventMessage
+        while ((match = userMentionRegex.exec(Attendees)) !== null) {
+            const userId = match[0];
+            EventMessage += `${userId} `;
+        }
+        EventMessage += `\n`;
+
+        if(Visitors) {
+            EventMessage += `Visitors: `
+
+            //push each @userID into the EventMessage
+            while ((match = userMentionRegex.exec(Visitors)) !== null) {
+                const userId = match[0];
+                EventMessage += `${userId} `;
+            }
+            EventMessage += `\n`;
+        }
+
+        if(Notes) EventMessage += `${Notes}\n`;
+        if(Image) EventMessage += `\n${Image.url}`;
+        if(ImageURL) EventMessage += `\n${ImageURL}`;
 
         await interaction.reply(`${EventMessage}`);
 	}
