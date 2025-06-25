@@ -3,7 +3,7 @@ const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
 
-const pool = require('../../data/db');
+const db = require('../../data/db');
 
 module.exports = {
 	data: new SlashCommandBuilder()
@@ -26,12 +26,12 @@ module.exports = {
 async function logContact(member, user) {
   try {
 	const today = new Date().toISOString().split('T')[0];
-    await pool.query(
+    await db.query(
   		`UPDATE public.member 
 		SET "LastContactDate" = $1 
 		WHERE "UserID" = $2`,
   		[today, member]);
-	await pool.query(
+	await db.query(
   		`UPDATE public.member 
 		SET "LastContactPerson" = $1 
 		WHERE "UserID" = $2`,

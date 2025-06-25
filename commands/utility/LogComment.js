@@ -3,7 +3,7 @@ const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
 
-const pool = require('../../data/db');
+const db = require('../../data/db');
 
 module.exports = {
     data: new SlashCommandBuilder()
@@ -30,7 +30,7 @@ module.exports = {
 
 async function logComment(member,comment) {
     try {
-    	await pool.query(
+    	await db.query(
             `UPDATE public.member 
             SET "Comments" = $1 
             WHERE "UserID" = $2`,
