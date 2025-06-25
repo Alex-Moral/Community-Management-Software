@@ -61,7 +61,7 @@ module.exports = {
 
         let Message = `DM: `;
         for(const user of Set) {
-            Message += `@${user} `;
+            Message += `<@${user}> `;
         }
         await interaction.reply(`${Message}`);
 	},
