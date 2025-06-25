@@ -4,15 +4,14 @@
 //Send message, saying contact completed
 
 const { SlashCommandBuilder } = require('discord.js');
+const db = require('../../data/db');
 const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
 
-const pool = require('../../data/db');
-
 (async () => {
   try {
-    const res = await pool.query('SELECT NOW()');
+    const res = await db.query('SELECT NOW()');
     console.log('✅ Connected to PostgreSQL at:', res.rows[0].now);
   } catch (err) {
     console.error('❌ Connection failed:', err.message);
@@ -21,7 +20,7 @@ const pool = require('../../data/db');
 
 (async () => {
   try {
-    const res = await pool.query('SELECT * FROM member');
+    const res = await db.query('SELECT * FROM member');
     console.log('✅ it Works!!', res.rows);
   } catch (err) {
     console.error('❌ it didnt work', err.message);
@@ -31,15 +30,15 @@ const pool = require('../../data/db');
 async function getAllUsers(userid, commandUser) {
   try {
 	const today = new Date().toISOString().split('T')[0];
-    	await pool.query(
+    	await db.query(
   `UPDATE public.member SET "LastContactDate" = $1 WHERE "UserID" = $2`,
   [today, userid]
 );
-		await pool.query(
+		await db.query(
   `UPDATE public.member SET "LastContactPerson" = $1 WHERE "UserID" = $2`,
   [commandUser, userid]
 );
-		const res = await pool.query(`SELECT * FROM member`);
+		const res = await db.query(`SELECT * FROM member`);
     	console.log('✅ change happened', res.rows);
   	} catch (err) {
     	console.error('❌ change didnt work', err.message);

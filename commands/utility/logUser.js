@@ -1,9 +1,8 @@
 const { SlashCommandBuilder } = require('discord.js');
+const db = require('../../data/db');
 const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
-
-const pool = require('../../data/db');
 
 module.exports = {
     data: new SlashCommandBuilder()
@@ -23,11 +22,11 @@ module.exports = {
         const user = interaction.options.getUser('user');
         const comment = interaction.options.getString('comment')
         try {
-    	    await pool.query(
+    	    await db.query(
         `UPDATE public.member SET "Comments" = $1 WHERE "UserID" = $2`,
              [comment, user.id]
 );
-		    const res = await pool.query(`SELECT * FROM member`);
+		    const res = await db.query(`SELECT * FROM member`);
     	    console.log('✅ change happened', res.rows);
   	    } catch (err) {
     	    console.error('❌ change didnt work', err.message);

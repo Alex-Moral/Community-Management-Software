@@ -1,7 +1,7 @@
 // db.js
-const { Pool } = require('pg');
+const { Client } = require('pg');
 
-const pool = new Pool({
+const db = new Client({
   user: 'postgres',
   host: 'localhost',
   database: 'postgres',

@@ -1,9 +1,8 @@
 const { SlashCommandBuilder } = require('discord.js');
+const db = require('../../data/db');
 const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
-
-const pool = require('../../data/db');
 
 const { Client, GatewayIntentBits } = require('discord.js');
 
@@ -26,7 +25,7 @@ module.exports = {
         const user = interaction.options.getUser('user');
         const fetchedUser = await client.users.fetch(user.id);
         try {
-		    const res = await pool.query(
+		    const res = await db.query(
         `SELECT * FROM member
         WHERE "UserID" = $1`,
              [user.id]);
