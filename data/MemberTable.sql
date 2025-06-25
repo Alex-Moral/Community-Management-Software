@@ -5,6 +5,7 @@ CREATE TABLE Member (
     WildWest BOOLEAN,
     ArcaneOdyssey BOOLEAN,
     Deepwoken BOOLEAN,
+    EventsAttended INTEGER(4),
     Timezone VARCHAR(5),
     LastAttendanceDate DATE,
     LastContantDate DATE,

@@ -65,6 +65,7 @@ module.exports = {
         const Image = interaction.options.getAttachment('image');
         const ImageURL = interaction.options.getString('image-url');
         const userMentionRegex = /<@!?(\d+)>/g;
+        let People = [Host];
         let match;
 
         //sets title and host into the string
@@ -75,8 +76,9 @@ module.exports = {
 
             //push each @userID into the EventMessage
             while ((match = userMentionRegex.exec(CoHost)) !== null) {
-                const userId = match[0];
-                EventMessage += `${userId} `;
+                const userId = match[1];
+                People.push(userId);
+                EventMessage += `<@${userId}> `;
             }
             EventMessage += `\n`;
         }
@@ -85,8 +87,9 @@ module.exports = {
         EventMessage += 'Attendees: ';
         //push each @userID into the EventMessage
         while ((match = userMentionRegex.exec(Attendees)) !== null) {
-            const userId = match[0];
-            EventMessage += `${userId} `;
+            const userId = match[1];
+            People.push(userId);
+            EventMessage += `<@${userId}> `;
         }
         EventMessage += `\n`;
 
@@ -95,8 +98,8 @@ module.exports = {
 
             //push each @userID into the EventMessage
             while ((match = userMentionRegex.exec(Visitors)) !== null) {
-                const userId = match[0];
-                EventMessage += `${userId} `;
+                const userId = match[1];
+                EventMessage += `<@${userId}> `;
             }
             EventMessage += `\n`;
         }
@@ -106,5 +109,10 @@ module.exports = {
         if(ImageURL) EventMessage += `\n${ImageURL}`;
 
         await interaction.reply(`${EventMessage}`);
+
+        const Today = new Date;
+        for(const user of People) {
+            await db.query('UPDATE Member Set EventsAttended = EventsAttended + 1, LastAttended = $1 Where UserID = $2',[Today, user])
+        }
 	}
 };
