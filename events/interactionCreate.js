@@ -1,6 +1,7 @@
 const { Events, MessageFlags } = require('discord.js');
+const path = require('path');
 
-console.log('interactionCreate.js Loaded!');
+console.log(`${path.basename(__filename)} Loaded!`);
 
 module.exports = {
 	name: Events.InteractionCreate,

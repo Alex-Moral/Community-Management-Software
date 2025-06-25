@@ -1,6 +1,7 @@
 const { Events } = require('discord.js');
+const path = require('path');
 
-console.log('ready.js loaded!');
+console.log(`${path.basename(__filename)} Loaded!`);
 
 module.exports = {
 	name: Events.ClientReady,
