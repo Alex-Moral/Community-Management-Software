@@ -1,0 +1,109 @@
+const { SlashCommandBuilder } = require('discord.js');
+const path = require('path');
+
+console.log(`${path.basename(__filename)} Loaded!`);
+
+module.exports = {
+	data: new SlashCommandBuilder()
+    .setName('host')
+    .setDescription('create and log your event automatically.')
+
+    .addStringOption(option =>
+        option.setName('title')
+        .setDescription('name of your event')
+        .setRequired(true))
+
+    .addStringOption(option =>
+    option.setName('attendees')
+        .setDescription('mention users who attended (@user1 @user2)')
+        .setRequired(true))
+    
+    .addStringOption(option =>
+        option.setName('game')
+            .setDescription('game played in your event')
+            .setRequired(true)
+        .addChoices(
+            {name: 'arcane-odyssey', value: 'ao'},
+            {name: 'deepwoken', value: 'dw'},
+            {name: 'the-wild-west', value: 'tww'},
+            {name: 'game-night', value: 'gn'}
+        ))
+    
+    .addStringOption(option =>
+    option.setName('co-hosts')
+        .setDescription('people who helped you host')
+        .setRequired(false))
+
+    .addStringOption(option =>
+    option.setName('visitors')
+        .setDescription('people who were in vc, but didnt join the event')
+        .setRequired(false))
+
+    .addAttachmentOption(option =>
+        option.setName('image')
+        .setDescription('add a picture from the event')
+        .setRequired(false))
+
+    .addStringOption(option =>
+    option.setName('image-url')
+        .setDescription('add a picture url from the event')
+        .setRequired(false))
+
+    .addStringOption(option =>
+    option.setName('notes')
+        .setDescription('any extra information you would like to add')
+        .setRequired(false)),
+
+	async execute(interaction) {
+        const Title = interaction.options.getString('title');
+        const Host = interaction.user.id;
+        const CoHost = interaction.options.getString('co-hosts');
+        const Attendees = interaction.options.getString('attendees');
+        const Visitors = interaction.options.getString('visitors');
+        const Notes = interaction.options.getString('notes');
+        const Image = interaction.options.getAttachment('image');
+        const ImageURL = interaction.options.getString('image-url');
+        const userMentionRegex = /<@!?(\d+)>/g;
+        let match;
+
+        //sets title and host into the string
+        let EventMessage = `${Title}\nHost: <@${Host}>\n`;
+
+        if(CoHost) {
+            EventMessage += `Co-Hosts: `
+
+            //push each @userID into the EventMessage
+            while ((match = userMentionRegex.exec(CoHost)) !== null) {
+                const userId = match[0];
+                EventMessage += `${userId} `;
+            }
+            EventMessage += `\n`;
+        }
+
+        //Attendees
+        EventMessage += 'Attendees: ';
+        //push each @userID into the EventMessage
+        while ((match = userMentionRegex.exec(Attendees)) !== null) {
+            const userId = match[0];
+            EventMessage += `${userId} `;
+        }
+        EventMessage += `\n`;
+
+        if(Visitors) {
+            EventMessage += `Visitors: `
+
+            //push each @userID into the EventMessage
+            while ((match = userMentionRegex.exec(Visitors)) !== null) {
+                const userId = match[0];
+                EventMessage += `${userId} `;
+            }
+            EventMessage += `\n`;
+        }
+
+        if(Notes) EventMessage += `${Notes}\n`;
+        if(Image) EventMessage += `\n${Image.url}`;
+        if(ImageURL) EventMessage += `\n${ImageURL}`;
+
+        await interaction.reply(`${EventMessage}`);
+	}
+};

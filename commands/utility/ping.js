@@ -1,6 +1,7 @@
 const { SlashCommandBuilder } = require('discord.js');
+const path = require('path');
 
-console.log('ping.js Loaded!');
+console.log(`${path.basename(__filename)} Loaded!`);
 
 module.exports = {
 	data: new SlashCommandBuilder()

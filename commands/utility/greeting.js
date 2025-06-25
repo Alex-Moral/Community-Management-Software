@@ -1,4 +1,7 @@
 const { SlashCommandBuilder } = require('discord.js');
+const path = require('path');
+
+console.log(`${path.basename(__filename)} Loaded!`);
 
 const command = new SlashCommandBuilder()
   .setName('greet')
