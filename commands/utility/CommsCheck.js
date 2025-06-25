@@ -4,7 +4,7 @@ const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
 
-const db = new Client({
+/*const db = new Client({
   user: 'your_db_user',
   host: 'localhost',
   database: 'your_db_name',
@@ -12,6 +12,12 @@ const db = new Client({
   port: 5432,
 });
 db.connect();
+
+*/
+
+//Above is for Fyzzie to use only.  The below code is for Morning to use.  Comment the other persons code for it to work
+
+const pool = require('../../data/db');
 
 module.exports = {
 	data: new SlashCommandBuilder()

@@ -1,3 +1,5 @@
+const pool = require('../../data/db');
+
 const { SlashCommandBuilder } = require('discord.js');
 const path = require('path');
 

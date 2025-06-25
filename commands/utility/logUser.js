@@ -25,7 +25,7 @@ module.exports = {
         try {
     	    await pool.query(
         `UPDATE public.member SET "Comments" = $1 WHERE "UserID" = $2`,
-             [comment, user]
+             [comment, user.id]
 );
 		    const res = await pool.query(`SELECT * FROM member`);
     	    console.log('✅ change happened', res.rows);
