@@ -1,4 +1,4 @@
-const {  } = require('discord.js');
+const { Events } = require('discord.js');
 const db = require('../../data/db');
 const path = require('path');
 

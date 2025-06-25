@@ -6,7 +6,7 @@ CREATE TABLE Member (
     ArcaneOdyssey BOOLEAN,
     Deepwoken BOOLEAN,
     EventsAttended INTEGER(4),
-    Timezone VARCHAR(5),
+    Region VARCHAR(4),
     LastAttendanceDate DATE,
     LastContantDate DATE,
     LastContantPerson INTEGER(18),
