@@ -9,7 +9,7 @@ const db = new Client({
   port: 5432,
 });
 
-pool.connect().then(() => console.log('connected'));
+db.connect().then(() => console.log('connected'));
 
-module.exports = pool;
+module.exports = db;
 

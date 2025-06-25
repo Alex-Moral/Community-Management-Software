@@ -22,7 +22,7 @@ module.exports = {
     async execute(interaction) {
         const member = interaction.options.getUser('member');
         const comment = interaction.options.getString('comment')
-        logComment(user,comment);
+        logComment(member,comment);
         interaction.reply(`You commented ${member} as ${comment}`);
         console.log('LogComment.js executed');
     },

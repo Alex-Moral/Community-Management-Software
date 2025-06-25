@@ -23,12 +23,12 @@ module.exports = {
         ),
     async execute(interaction) {
         const member = interaction.options.getUser('member');
-        pullInfo(member);
+        pullInfo(member, interaction);
         console.log('PullInfo.js executed');
     },
 };
 
-async function pullInfo(member) {
+async function pullInfo(member, interaction) {
     try {
 		const res = await db.query(
         `SELECT * FROM member
@@ -44,15 +44,15 @@ async function pullInfo(member) {
             await interaction.reply(
             `User: ${memberName}\n
             Division: ${userInfo.Div || 'None'}\n
-            Rank: ${userInfo.Rank || 'None'}\n
-            Plays Wild West: ${userInfo.WildWest || 'None'}\n
-            Plays Arcane Odyssey: ${userInfo.ArcaneOdyssey || 'None'}\n
-            Plays Deepwoken: ${userInfo.Deepwoken || 'None'}\n
-            Timezone: ${userInfo.Timezone || 'None'}\n
-            Last Attendance Date: ${userInfo.LastAttendanceDate || 'None'}\n
+            Rank: ${userInfo.Rank || 'No'}\n
+            Plays Wild West: ${userInfo.WildWest || 'No'}\n
+            Plays Arcane Odyssey: ${userInfo.ArcaneOdyssey || 'No'}\n
+            Plays Deepwoken: ${userInfo.Deepwoken || 'No'}\n
+            Timezone: ${userInfo.Timezone || 'N/A'}\n
+            Last Attendance Date: ${userInfo.LastAttendanceDate || 'N/A'}\n
             Last Contact Date: ${userInfo.LastContactDate || 'N/A'}\n
-            Last Contact Person: ${lastContact || 'None'}\n
-            Comment: ${userInfo.Comments || 'None'}`);
+            Last Contact Person: ${lastContact || 'No one'}\n
+            Comment: ${userInfo.Comments || ''}`);
         }
         console.log('✅ PullInfo.js functioned')
   	} catch (err) {
