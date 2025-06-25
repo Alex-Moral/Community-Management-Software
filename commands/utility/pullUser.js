@@ -15,21 +15,21 @@ client.login('token');
 
 module.exports = {
     data: new SlashCommandBuilder()
-        .setName('pull-user-info')
-        .setDescription('Get info about a user!')
+        .setName('pull-info')
+        .setDescription('Get info about a member!')
         .addUserOption(option =>
-            option.setName('user')
-                .setDescription(`The user you are getting info about`)
+            option.setName('member')
+                .setDescription(`The member you are getting info about`)
                 .setRequired(true)
         ),
     async execute(interaction) {
-        const user = interaction.options.getUser('user');
-        const fetchedUser = await client.users.fetch(user.id);
+        const member = interaction.options.getUser('member').id;
+        const fetchedMember = await client.users.fetch(member);
         try {
 		    const res = await pool.query(
         `SELECT * FROM member
         WHERE "UserID" = $1`,
-             [user.id]);
+             [member]);
     	     console.log('✅ Query result:', res.rows);
 
             if (res.rows.length === 0) {
@@ -56,3 +56,4 @@ module.exports = {
         console.log('pullUser.js executed');
     },
 };
+

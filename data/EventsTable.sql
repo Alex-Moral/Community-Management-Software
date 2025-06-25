@@ -1,4 +1,4 @@
-/*CREATE TABLE History (
+CREATE TABLE History (
     WeekStart DATE,
     WeekEnd DATE,
     WeekNum INTEGER(6),
@@ -13,4 +13,4 @@ CREATE TABLE Events (
     Game VARCHAR(6)
 );
 
-\l*/
+/*Do we need this in the VS code?  Keep these tables just for reference, until made in SQL?*/
