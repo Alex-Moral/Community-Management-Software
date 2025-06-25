@@ -28,15 +28,18 @@ Shows all information in the database about a certain user.
 
 # Database
 
+### Member Table
 Attritube | Type | Description
 --------- | ---- | ----------
-Division | Role-based | Which division the member is in
-Rank | Role-based | Rank that the member is
-Games | Role-based | Games the member plays
-Timezone | Role-based | Timezone the member is in
-Last Attendance | Date | Last time the user attended an event
-Last Contact | Date | Last time the user was DMed
-Availability | Manual | Free days/times input via command
+UserID | Automatic | ID discord assigned the user
+Division | Automatic | Which division the member is in
+Rank | Automatic | Rank that the member is
+Games | Automatic | Games the member plays
+Region | Automatic | Region the member lives in
+EventsAttended | Semi-Automatic | Incremented for each event attended from the host command
+Last Attendance | Semi-Automatic | Last time the user attended an event
+Last Contact | Semi-Automatic | Last time the user was DMed
+LastContantPerson | Semi-Automatic | Whoever last DM'ed the member's UserID
 Comments | Manual | Notes about the user
 
 # How to run
