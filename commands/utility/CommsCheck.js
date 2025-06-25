@@ -4,8 +4,6 @@ const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
 
-
-
 module.exports = {
 	data: new SlashCommandBuilder()
 	.setName('comms-check')
