@@ -1,4 +1,4 @@
-CREATE TABLE Member (
+/*CREATE TABLE Member (
     UserID INTEGER(18),
     Div VARCHAR(100),
     Rank VARCHAR(100),
@@ -10,4 +10,4 @@ CREATE TABLE Member (
     LastContantDate DATE,
     LastContantPerson INTEGER(18),
     Comments VARCHAR(200)
-);
+);*/

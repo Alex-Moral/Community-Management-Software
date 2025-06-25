@@ -1,4 +1,4 @@
-CREATE TABLE History (
+/*CREATE TABLE History (
     WeekStart DATE,
     WeekEnd DATE,
     WeekNum INTEGER(6),
@@ -12,3 +12,5 @@ CREATE TABLE Events (
     Attendance INTEGER(4),
     Game VARCHAR(6)
 );
+
+\l*/

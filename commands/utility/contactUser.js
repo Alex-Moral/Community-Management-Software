@@ -7,6 +7,41 @@ const { SlashCommandBuilder } = require('discord.js');
 
 console.log('contactUser.js Loaded!');
 
+const pool = require('../../data/db');
+
+(async () => {
+  try {
+    const res = await pool.query('SELECT NOW()');
+    console.log('✅ Connected to PostgreSQL at:', res.rows[0].now);
+  } catch (err) {
+    console.error('❌ Connection failed:', err.message);
+  }
+})();
+
+(async () => {
+  try {
+    const res = await pool.query('SELECT * FROM member');
+    console.log('✅ it Works!!', res.rows);
+  } catch (err) {
+    console.error('❌ it didnt work', err.message);
+  }
+})();
+
+async function getAllUsers(userid) {
+  try {
+	const today = new Date().toISOString().split('T')[0];
+    	await pool.query(
+  `UPDATE public.member SET "LastContactDate" = $1 WHERE "UserID" = $2`,
+  [today, userid]
+);
+		const res = await pool.query(`SELECT * FROM member`);
+    	console.log('✅ change happened', res.rows);
+  	} catch (err) {
+    	console.error('❌ change didnt work', err.message);
+  	}
+}
+
+
 module.exports = {
 	data: new SlashCommandBuilder()
 		.setName('log-contact')
@@ -16,8 +51,9 @@ module.exports = {
 				.setDescription(`The user you DM'd`)
 				.setRequired(true)
 	),
-	execute(interaction) {
+	async execute(interaction) {
 		const user = interaction.options.getUser('user');
+		await getAllUsers(user.id);
 		console.log('contactUser.js executed');
 		interaction.reply(`You DM'd ${interaction.options.getUser('user')}`);
 	},

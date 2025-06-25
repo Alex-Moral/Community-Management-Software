@@ -18,6 +18,7 @@
   },
   "homepage": "https://github.com/MorningArch/CCC-Management-Software#readme",
   "dependencies": {
-    "discord.js": "^14.20.0"
+    "discord.js": "^14.20.0",
+    "pg": "^8.16.2"
   }
 }
