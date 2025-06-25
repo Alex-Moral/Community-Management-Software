@@ -21,7 +21,7 @@ module.exports = {
     .addIntegerOption(option =>
     option.setName('number')
         .setDescription('how many users you want to contact')
-        .require(true)),
+        .setRequired(true)),
 
 	async execute(interaction) {
 		const number = interaction.options.getInteger('number');
