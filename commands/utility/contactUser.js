@@ -28,12 +28,16 @@ const pool = require('../../data/db');
   }
 })();
 
-async function getAllUsers(userid) {
+async function getAllUsers(userid, commandUser) {
   try {
 	const today = new Date().toISOString().split('T')[0];
     	await pool.query(
   `UPDATE public.member SET "LastContactDate" = $1 WHERE "UserID" = $2`,
   [today, userid]
+);
+		await pool.query(
+  `UPDATE public.member SET "LastContactPerson" = $1 WHERE "UserID" = $2`,
+  [commandUser, userid]
 );
 		const res = await pool.query(`SELECT * FROM member`);
     	console.log('✅ change happened', res.rows);
@@ -54,7 +58,9 @@ module.exports = {
 	),
 	async execute(interaction) {
 		const user = interaction.options.getUser('user');
-		await getAllUsers(user.id);
+		const commandUser = interaction.user.id;
+		console.log(interaction.user.id)
+		await getAllUsers(user.id, commandUser);
 		console.log('contactUser.js executed');
 		interaction.reply(`You DM'd ${interaction.options.getUser('user')}`);
 	},
