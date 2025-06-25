@@ -22,37 +22,40 @@ module.exports = {
                 .setRequired(true)
         ),
     async execute(interaction) {
-        const member = interaction.options.getUser('member').id;
-        const fetchedMember = await client.users.fetch(member);
-        try {
-		    const res = await db.query(
-        `SELECT * FROM member
-        WHERE "UserID" = $1`,
-             [member]);
-    	     console.log('✅ Query result:', res.rows);
-
-            if (res.rows.length === 0) {
-                await interaction.reply(`No info found for ${user.username}.`);
-            } else {
-                const userInfo = res.rows[0];
-                const fetchedUser = await client.users.fetch(userInfo.LastContactPerson);
-                const fetchedUser1 = await client.users.fetch(userInfo.UserID);
-                 await interaction.reply(`User: ${fetchedUser1}\n
-                    Division: ${userInfo.Div || 'None'}\n
-                    Rank: ${userInfo.Rank || 'None'}\n
-                    Plays Wild West: ${userInfo.WildWest || 'None'}\n
-                    Plays Arcane Odyssey: ${userInfo.ArcaneOdyssey || 'None'}\n
-                    Plays Deepwoken: ${userInfo.Deepwoken || 'None'}\n
-                    Timezone: ${userInfo.Timezone || 'None'}\n
-                    Last Attendance Date: ${userInfo.LastAttendanceDate || 'None'}\n
-                    Last Contact Date: ${userInfo.LastContactDate || 'N/A'}\n
-                    Last Contact Person: ${fetchedUser || 'None'}\n
-                    Comment: ${userInfo.Comments || 'None'}`);
-      }
-  	    } catch (err) {
-    	    console.error('❌ change didnt work', err.message);
-  	    }
-        console.log('pullUser.js executed');
+        const member = interaction.options.getUser('member');
+        pullInfo(member);
+        console.log('PullInfo.js executed');
     },
 };
 
+async function pullInfo(member) {
+    try {
+		const res = await db.query(
+        `SELECT * FROM member
+        WHERE "UserID" = $1`,
+        [member.id]);
+    	console.log('✅ Query result:', res.rows);
+        if (res.rows.length === 0) {
+            await interaction.reply(`No info found for ${member.username}.`);
+        } else {
+            const userInfo = res.rows[0];
+            const lastContact = await client.users.fetch(userInfo.LastContactPerson);
+            const memberName = await client.users.fetch(member.id);
+            await interaction.reply(
+            `User: ${memberName}\n
+            Division: ${userInfo.Div || 'None'}\n
+            Rank: ${userInfo.Rank || 'None'}\n
+            Plays Wild West: ${userInfo.WildWest || 'None'}\n
+            Plays Arcane Odyssey: ${userInfo.ArcaneOdyssey || 'None'}\n
+            Plays Deepwoken: ${userInfo.Deepwoken || 'None'}\n
+            Timezone: ${userInfo.Timezone || 'None'}\n
+            Last Attendance Date: ${userInfo.LastAttendanceDate || 'None'}\n
+            Last Contact Date: ${userInfo.LastContactDate || 'N/A'}\n
+            Last Contact Person: ${lastContact || 'None'}\n
+            Comment: ${userInfo.Comments || 'None'}`);
+        }
+        console.log('✅ PullInfo.js functioned')
+  	} catch (err) {
+        console.error('❌ PullInfo.js malfunctioned', err.message);
+  	}
+}
