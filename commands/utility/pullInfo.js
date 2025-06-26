@@ -4,14 +4,6 @@ const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
 
-const { Client, GatewayIntentBits } = require('discord.js');
-
-const client = new Client({
-  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers, GatewayIntentBits.GuildMessages],
-});
-
-client.login('token');
-
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('pull-info')
@@ -39,8 +31,9 @@ async function pullInfo(member, interaction) {
             await interaction.reply(`No info found for ${member.username}.`);
         } else {
             const userInfo = res.rows[0];
-            const lastContact = await client.users.fetch(userInfo.LastContactPerson);
-            const memberName = await client.users.fetch(member.id);
+            const lastContact = `<@${userInfo.LastContactPerson}>`; 
+            const memberName = `<@${member.id}>`; 
+            //client.users.fetch(member.id);
             await interaction.reply(
             `User: ${memberName}\n
             Division: ${userInfo.Div || 'None'}\n
