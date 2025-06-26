@@ -22,18 +22,15 @@ module.exports = {
 
 async function pullInfo(member, interaction) {
     try {
-		const res = await db.query(
-        `SELECT * FROM member
-        WHERE "UserID" = $1`,
-        [member.id]);
-    	console.log('✅ Query result:', res.rows);
+		const res = await db.query(`SELECT * FROM member WHERE "UserID" = $1`, [member.id]);
+
         if (res.rows.length === 0) {
             await interaction.reply(`No info found for ${member.username}.`);
-        } else {
+        } 
+        else {
             const userInfo = res.rows[0];
-            const lastContact = `<@${userInfo.LastContactPerson}>`; 
-            const memberName = `<@${member.id}>`; 
-            //client.users.fetch(member.id);
+            const lastContact = await client.users.fetch(userInfo.LastContactPerson);
+            const memberName = await client.users.fetch(member.id);
             await interaction.reply(
             `User: ${memberName}\n
             Division: ${userInfo.Div || 'None'}\n
@@ -45,7 +42,8 @@ async function pullInfo(member, interaction) {
             Last Attendance Date: ${userInfo.LastAttendanceDate || 'N/A'}\n
             Last Contact Date: ${userInfo.LastContactDate || 'N/A'}\n
             Last Contact Person: ${lastContact || 'No one'}\n
-            Comment: ${userInfo.Comments || ''}`);
+            Comment: ${userInfo.Comments || ''}`
+            );
         }
         console.log('✅ PullInfo.js functioned')
   	} catch (err) {
