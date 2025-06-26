@@ -7,11 +7,10 @@ const { token } = require('./config.json');
 const client = new Client({ intents: [
 	GatewayIntentBits.Guilds,
     GatewayIntentBits.GuildMessages,
-    GatewayIntentBits.MessageContent
+    GatewayIntentBits.MessageContent,
+	GatewayIntentBits.GuildMembers
 ] 
 });
-
-client.commands = new Collection();
 
 //command handler
 client.commands = new Collection();
