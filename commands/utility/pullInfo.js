@@ -33,19 +33,19 @@ async function pullInfo(member, interaction) {
             const memberName = `<@${member.id}>`; 
             const lastContact = await client.users.fetch(userInfo.LastContactPerson);
             const memberName = await client.users.fetch(member.id);
-            await interaction.reply(
-            `User: ${memberName}\n
-            Division: ${userInfo.Div || 'None'}\n
-            Rank: ${userInfo.Rank || 'No'}\n
-            Plays Wild West: ${userInfo.WildWest || 'No'}\n
-            Plays Arcane Odyssey: ${userInfo.ArcaneOdyssey || 'No'}\n
-            Plays Deepwoken: ${userInfo.Deepwoken || 'No'}\n
-            Timezone: ${userInfo.Timezone || 'N/A'}\n
-            Last Attendance Date: ${userInfo.LastAttendanceDate || 'N/A'}\n
-            Last Contact Date: ${userInfo.LastContactDate || 'N/A'}\n
-            Last Contact Person: ${lastContact || 'No one'}\n
-            Comment: ${userInfo.Comments || ''}`
-            );
+            let Message =   `User: ${memberName}\n`;
+            message +=      `Division: ${userInfo.Div || 'None'}\n`;
+            message +=      `Rank: ${userInfo.Rank || 'No'}\n`;
+            message +=      `Plays Wild West: ${userInfo.WildWest || 'No'}\n`;
+            message +=      `Plays Arcane Odyssey: ${userInfo.ArcaneOdyssey || 'No'}\n`;
+            message +=      `Plays Deepwoken: ${userInfo.Deepwoken || 'No'}\n`;
+            message +=      `Timezone: ${userInfo.Timezone || 'N/A'}\n`;
+            message +=      `Last Attendance Date: ${userInfo.LastAttendanceDate || 'N/A'}\n`;
+            message +=      `Last Contact Date: ${userInfo.LastContactDate || 'N/A'}\n`;
+            message +=      `Last Contact Person: ${lastContact || 'No one'}\n`;
+            message +=      `Comment: ${userInfo.Comments || ''}`;
+
+            await interaction.reply(`${message}`);
         }
         console.log('✅ PullInfo.js functioned')
   	} catch (err) {
