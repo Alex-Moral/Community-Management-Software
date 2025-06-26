@@ -33,7 +33,6 @@ async function pullInfo(member, interaction) {
             const userInfo = res.rows[0];
             const lastContact = `<@${userInfo.LastContactPerson}>`; 
             const memberName = `<@${member.id}>`; 
-            //client.users.fetch(member.id);
             await interaction.reply(
             `User: ${memberName}\n
             Division: ${userInfo.Div || 'None'}\n
