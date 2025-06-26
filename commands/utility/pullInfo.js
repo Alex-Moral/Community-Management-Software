@@ -31,7 +31,7 @@ async function pullInfo(member, interaction) {
             const userInfo = res.rows[0];
             const lastContact = await client.users.fetch(userInfo.LastContactPerson);
             const memberName = await client.users.fetch(member.id);
-            let Message =   `User: ${memberName}\n`;
+            let message =   `User: ${memberName}\n`;
             message +=      `Division: ${userInfo.Div || 'None'}\n`;
             message +=      `Rank: ${userInfo.Rank || 'No'}\n`;
             message +=      `Plays Wild West: ${userInfo.WildWest || 'No'}\n`;
