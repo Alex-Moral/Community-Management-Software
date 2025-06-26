@@ -17,6 +17,9 @@ module.exports = {
 	async execute(interaction) {
 		const number = interaction.options.getInteger('number');
         const Set = new Set();
+        const thirtyDaysAgo = new Date();
+        thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+        let Loops = 0;
         let Count = 0;
 
         try {
@@ -27,32 +30,31 @@ module.exports = {
             await interaction.reply(`${error.message}`);
         }
 
-        const thirtyDaysAgo = new Date();
-        thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-
-        while(Count < number) {
+        while(Count < number || Loops < 10) {
             const res = await db.query('SELECT userID, LastAttendanceDate, LastContantDate FROM Member ORDER BY RANDOM() LIMIT 1');
             const userid = res.rows[0].UserID;
-            
+            const lastAttendanceDate = new Date(res.rows[0].lastattendancedate);
+            const lastContactDate = new Date(res.rows[0].lastcontantdate);
+            const roles = member.roles.cache;
             const member = await guild.members.fetch(userid);
+
             if (!member) {
                 console.warn(`Member with ID ${userid} not found in the server. skipping & deleting.`);
                 await db.query('DELETE FROM Member WHERE UserID = $1', [userid]);
                 continue;
             }
 
-            const lastAttendanceDate = new Date(res.rows[0].lastattendancedate);
-            const lastContactDate = new Date(res.rows[0].lastcontantdate);
-            const roles = member.roles.cache;
-            if(
-                Set.has(userid) || //already found
-                !roles.has('1123033790030299157') || //doesnt have cross cav role
-                roles.has('1387167749989466112') || //has Missing in action role
-                lastAttendanceDate > thirtyDaysAgo || //has been contacted in the past month
-                lastContactDate > thirtyDaysAgo //has been in an event in the past month
-            ) continue;
+            if(Set.has(userid) || //already found
+            !roles.has('1123033790030299157') || //doesnt have cross cav role
+            roles.has('1387167749989466112') || //has Missing in action role
+            lastAttendanceDate > thirtyDaysAgo || //has been contacted in the past month
+            lastContactDate > thirtyDaysAgo) { //has been in an event in the past month
+                Loops++;
+                continue;
+            }
             else {
                 Set.add(userid);
+                Loops = 0;
                 Count++;
             }
         }
