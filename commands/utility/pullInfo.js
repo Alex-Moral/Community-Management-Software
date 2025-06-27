@@ -24,7 +24,7 @@ async function pullInfo(member, interaction) {
     try {
         const client = interaction.client;
         const { createClient } = await import ('@supabase/supabase-js');
-	    const supa = createClient(
+	    const db = createClient(
 		    'supabaseUrL',
 		    'supabaseKey'
 	    )
