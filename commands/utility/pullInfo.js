@@ -28,7 +28,7 @@ async function pullInfo(member, interaction) {
 		    'supabaseUrL',
 		    'supabaseKey'
 	    )
-		const { data, error } = await supa
+		const { data, error } = await db
         //(`SELECT * FROM member WHERE "UserID" = $1`, [member.id]);
         .from('member')
         .select('*')
@@ -43,7 +43,7 @@ async function pullInfo(member, interaction) {
             return interaction.reply(`No info found for ${member.username}.`);
         } else {
             const userInfo = data;
-            console.log(userInfo.LastContactPerson);
+            console.log(userInfo.LastContactPerson.toString());
             //782307359309430845
             const lastContact = await client.users.fetch(userInfo.LastContactPerson);
             const memberName = await client.users.fetch(member.id);
