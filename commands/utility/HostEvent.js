@@ -110,9 +110,18 @@ module.exports = {
 
         await interaction.reply(`${EventMessage}`);
 
-        const Today = new Date;
-        for(const user of People) {
-            await db.query('UPDATE Member Set EventsAttended = EventsAttended + 1, LastAttended = $1 Where UserID = $2',[Today, user])
+        const Today = new Date.toISOString().slice(0, 10);
+        for (const user of People) {
+        const { data, error } = await supabase
+            .from('Member')
+            .update({
+                EventsAttended: `EventsAttended + 1`,
+                LastAttendanceDate: Today
+            })
+            .eq('UserID', user);
+
+            if (error) console.error('Error updating member:', error);
+            else console.log('Member updated successfully:', data);
         }
 	}
 };
