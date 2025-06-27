@@ -1,3 +1,4 @@
+//import db from '../../data/db.js';
 const { SlashCommandBuilder } = require('discord.js');
 const path = require('path');
 
@@ -23,7 +24,8 @@ module.exports = {
 	},
 };
 
-async function logContact(member, user) {
+//old function
+/*async function logContact(member, user) {
   try {
 	const today = new Date().toISOString().split('T')[0];
     await db.query(
@@ -36,6 +38,47 @@ async function logContact(member, user) {
 		SET "LastContactPerson" = $1 
 		WHERE "UserID" = $2`,
   		[user, member]);
+    	console.log('✅ LogContact.js functioned');
+  	} catch (err) {
+    	console.error('❌ LogContact.js malfunctioned', err.message);
+  	}
+
+	 // 2) Run one update that sets both columns
+    const { data, error } = await supabase
+      .from('member')
+      .update({
+        LastContactDate: today,
+        LastContactPerson: contactPersonId
+      })
+      .eq('UserID', memberId)
+
+    // 3) Check for errors
+    if (error) throw error
+
+    console.log('✅ LogContact.js functioned', data)
+    
+  } catch (err) {
+    console.error('❌ LogContact.js malfunctioned', err.message)
+  }
+}*/
+
+//new function 
+async function logContact(member, user) {
+  try {
+	const { createClient } = await import ('@supabase/supabase-js');
+	const db = createClient(
+		'supabaseUrL',
+		'supabaseKey'
+	)
+	const today = new Date().toISOString().split('T')[0];
+    const {data, error} =  await db
+		.from('member')
+		.update({LastContactDate: today, LastContactPerson: user})
+		.eq('UserID', member);
+  		
+	if (error) {
+		throw error;
+	}
     	console.log('✅ LogContact.js functioned');
   	} catch (err) {
     	console.error('❌ LogContact.js malfunctioned', err.message);
