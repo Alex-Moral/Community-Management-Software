@@ -1,10 +1,9 @@
 //import db from '../../data/db.js';
 const { SlashCommandBuilder } = require('discord.js');
+const db = require('../../data/db.js');
 const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
-
-const db = require('../../data/db');
 
 module.exports = {
 	data: new SlashCommandBuilder()
@@ -27,11 +26,6 @@ module.exports = {
 //new function 
 async function logContact(member, user) {
   try {
-	const { createClient } = await import ('@supabase/supabase-js');
-	const db = createClient(
-		supabaseUrl,
-		supabaseKey
-	)
 	const today = new Date().toISOString().split('T')[0];
     const {data, error} =  await db
 		.from('member')
