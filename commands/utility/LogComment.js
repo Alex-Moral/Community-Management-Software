@@ -1,9 +1,8 @@
 const { SlashCommandBuilder } = require('discord.js');
+const { db } = require('../../data/db');
 const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
-
-const db = require('../../data/db');
 
 module.exports = {
     data: new SlashCommandBuilder()
@@ -36,8 +35,6 @@ async function logComment(member,comment,interaction) {
             WHERE "UserID" = $2`,
             [comment, member.id]);
             */
-        const { createClient } = await import('@supabase/supabase-js');
-        const db = createClient("supabaseUrL", "supabaseKey");
 		const { data, error } = await db
             .from('member')
             .update({Comments: comment})
