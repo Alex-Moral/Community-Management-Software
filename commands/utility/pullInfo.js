@@ -1,5 +1,5 @@
 const { SlashCommandBuilder } = require('discord.js');
-const db = require('../../data/db.js');
+const { db } = require('../../data/db.js');
 const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
@@ -23,21 +23,17 @@ module.exports = {
 async function pullInfo(member, interaction) {
     try {
         const client = interaction.client;
-        const { createClient } = await import('@supabase/supabase-js');
-        const db = createClient("supabaseUrL", "supabaseKey");
-		const { data, error } = await db
         //(`SELECT * FROM member WHERE "UserID" = $1`, [member.id]);
+        const { data, error } = await db
         .from('member')
         .select('*')
         .eq('UserID', member.id)
         .single();
         console.log(data);
-        if (error) {
-            throw error;
-        }
-        if (!data) {
-            return interaction.reply(`No info found for ${member.username}.`);
-        } else {
+        
+        if (error) throw error;
+        if (!data) return interaction.reply(`No info found for ${member.username}.`);
+        else {
             const userInfo = data;
             const lastContact = await client.users.fetch(userInfo.LastContactPerson);
             const memberName = await client.users.fetch(member.id);
@@ -57,7 +53,8 @@ async function pullInfo(member, interaction) {
             await interaction.reply(`${message}`);
         }
         console.log('✅ PullInfo.js functioned')
-  	} catch (err) {
+  	} 
+    catch (err) {
         console.error('❌ PullInfo.js malfunctioned', err.message);
   	}
 }
