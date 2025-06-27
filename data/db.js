@@ -17,8 +17,8 @@ module.exports = db;*/
 const { createClient } = require('@supabase/supabase-js');
 
 // Replace with your Supabase project URL and API key
-const supabaseUrl = 'supabaseUrL';
-const supabaseKey = 'supabaseKey';
+const { supabaseUrl } = require('../config.json');
+const { supabaseKey } = require('../config.json');
 const db = createClient(supabaseUrl, supabaseKey);
 
 async function testConnection() {

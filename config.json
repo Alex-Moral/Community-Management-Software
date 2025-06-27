@@ -1,5 +1,7 @@
 {
     "token": "token",
     "clientId": "clientId",
-    "guildId": "1186834666045591593"
+    "guildId": "1186834666045591593",
+    "supabaseKey": "supabaseKey",
+    "supabaseUrl": "supabaseUrL"
 }

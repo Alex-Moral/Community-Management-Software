@@ -24,6 +24,29 @@ module.exports = {
 	},
 };
 
+//new function 
+async function logContact(member, user) {
+  try {
+	const { createClient } = await import ('@supabase/supabase-js');
+	const db = createClient(
+		supabaseUrl,
+		supabaseKey
+	)
+	const today = new Date().toISOString().split('T')[0];
+    const {data, error} =  await db
+		.from('member')
+		.update({LastContactDate: today, LastContactPerson: user})
+		.eq('UserID', member);
+  		
+	if (error) {
+		throw error;
+	}
+    	console.log('✅ LogContact.js functioned');
+  	} catch (err) {
+    	console.error('❌ LogContact.js malfunctioned', err.message);
+  	}
+}
+
 //old function
 /*async function logContact(member, user) {
   try {
@@ -61,26 +84,3 @@ module.exports = {
     console.error('❌ LogContact.js malfunctioned', err.message)
   }
 }*/
-
-//new function 
-async function logContact(member, user) {
-  try {
-	const { createClient } = await import ('@supabase/supabase-js');
-	const db = createClient(
-		'supabaseUrL',
-		'supabaseKey'
-	)
-	const today = new Date().toISOString().split('T')[0];
-    const {data, error} =  await db
-		.from('member')
-		.update({LastContactDate: today, LastContactPerson: user})
-		.eq('UserID', member);
-  		
-	if (error) {
-		throw error;
-	}
-    	console.log('✅ LogContact.js functioned');
-  	} catch (err) {
-    	console.error('❌ LogContact.js malfunctioned', err.message);
-  	}
-}
