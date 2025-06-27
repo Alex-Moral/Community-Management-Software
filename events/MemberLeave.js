@@ -7,7 +7,7 @@ console.log(`${path.basename(__filename)} Loaded!`);
 module.exports = {
     name: Events.GuildMemberRemove,
     async execute(interaction) {
-        const leaver = interaction.id
+        const leaver = interaction.id;
 
         try {
             const {data, error} =  await db
