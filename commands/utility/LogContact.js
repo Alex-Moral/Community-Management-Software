@@ -19,7 +19,7 @@ module.exports = {
 		const member = interaction.options.getUser('member').id;
 		const user = interaction.user.id;
 		await logContact(member, user);
-		interaction.reply(`You DM'd ${member}`);
+		interaction.reply(`You DM'd ${interaction.options.getUser('member')}`);
 		console.log('LogContact.js executed');
 	},
 };

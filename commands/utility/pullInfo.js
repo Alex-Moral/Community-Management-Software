@@ -22,13 +22,29 @@ module.exports = {
 
 async function pullInfo(member, interaction) {
     try {
-		const res = await db.query(`SELECT * FROM member WHERE "UserID" = $1`, [member.id]);
-
-        if (res.rows.length === 0) {
-            await interaction.reply(`No info found for ${member.username}.`);
-        } 
-        else {
-            const userInfo = res.rows[0];
+        const client = interaction.client;
+        const { createClient } = await import ('@supabase/supabase-js');
+	    const supa = createClient(
+		    'supabaseUrL',
+		    'supabaseKey'
+	    )
+		const { data, error } = await supa
+        //(`SELECT * FROM member WHERE "UserID" = $1`, [member.id]);
+        .from('member')
+        .select('*')
+        .eq('UserID', member.id)
+        .single();
+        console.log(data);
+        console.log(member.id);
+        if (error) {
+            throw error;
+        }
+        if (!data) {
+            return interaction.reply(`No info found for ${member.username}.`);
+        } else {
+            const userInfo = data;
+            console.log(userInfo.LastContactPerson);
+            //782307359309430845
             const lastContact = await client.users.fetch(userInfo.LastContactPerson);
             const memberName = await client.users.fetch(member.id);
             let message =   `User: ${memberName}\n`;
