@@ -16,7 +16,7 @@ module.exports = {
             try {
                 const {data, error } = await db
                 .from('member')
-                .insert (UserId, MemberID)
+                .insert({ UserId: MemberID });
 
                 if(error) throw error;
                 console.log(`<@${MemberID}> has been added to the db!`);
