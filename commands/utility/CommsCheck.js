@@ -1,5 +1,5 @@
 const { SlashCommandBuilder } = require('discord.js');
-const db = require('../../data/db');
+const db = require('../../data/db.js');
 const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
@@ -31,16 +31,33 @@ module.exports = {
         }
 
         while(Count < number || Loops < 10) {
-            const res = await db.query('SELECT userID, LastAttendanceDate, LastContantDate FROM Member ORDER BY RANDOM() LIMIT 1');
-            const userid = res.rows[0].UserID;
-            const lastAttendanceDate = new Date(res.rows[0].lastattendancedate);
-            const lastContactDate = new Date(res.rows[0].lastcontantdate);
+            const { data, error } = await db
+            .from('Member')
+            .select('UserID, LastAttendanceDate, LastContantDate')
+            .order('random')
+            .limit(1);
+            if (error) console.error('Error fetching random member:', error);
+            else {
+                console.log('Random member fetched:', data);
+                const fetchedMemberData = data[0];
+            }
+
+            const userid = fetchedMemberData.UserID;
+            const lastAttendanceDate = new Date(fetchedMemberData.LastAttendanceDate);
+            const lastContactDate = new Date(fetchedMemberData.LastContantDate);
             const roles = member.roles.cache;
             const member = await guild.members.fetch(userid);
 
             if (!member) {
                 console.warn(`Member with ID ${userid} not found in the server. skipping & deleting.`);
-                await db.query('DELETE FROM Member WHERE UserID = $1', [userid]);
+
+                const { error } = await supabase
+                .from('Member')
+                .delete()
+                .eq('UserID', userid);
+
+                if (error) console.error(`Error deleting member with UserID ${userid}:`, error);
+                else console.log(`Member with UserID ${userid} deleted successfully.`);
                 continue;
             }
 
@@ -60,9 +77,7 @@ module.exports = {
         }
 
         let Message = `DM: `;
-        for(const user of Set) {
-            Message += `<@${user}> `;
-        }
+        for(const user of Set) Message += `<@${user}> `;
         await interaction.reply(`${Message}`);
 	},
 };
