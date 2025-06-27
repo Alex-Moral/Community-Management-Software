@@ -1,5 +1,5 @@
 const { SlashCommandBuilder } = require('discord.js');
-const db = require('../../data/db');
+const db = require('../../data/db.js');
 const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
@@ -112,7 +112,7 @@ module.exports = {
 
         const Today = new Date.toISOString().slice(0, 10);
         for (const user of People) {
-        const { data, error } = await supabase
+        const { data, error } = await db
             .from('Member')
             .update({
                 EventsAttended: `EventsAttended + 1`,
