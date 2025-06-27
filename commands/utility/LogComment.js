@@ -22,19 +22,31 @@ module.exports = {
     async execute(interaction) {
         const member = interaction.options.getUser('member');
         const comment = interaction.options.getString('comment')
-        logComment(member,comment);
-        interaction.reply(`You commented ${member} as ${comment}`);
+        logComment(member.id,comment,interaction);
+        interaction.reply(`You commented ${member} as "${comment}"`);
         console.log('LogComment.js executed');
     },
 };
 
-async function logComment(member,comment) {
+async function logComment(member,comment,interaction) {
     try {
-    	await db.query(
+    	/*
             `UPDATE public.member 
             SET "Comments" = $1 
             WHERE "UserID" = $2`,
             [comment, member.id]);
+            */
+        const { createClient } = await import('@supabase/supabase-js');
+        const db = createClient("supabaseUrL", "supabaseKey");
+		const { data, error } = await db
+            .from('member')
+            .update({Comments: comment})
+            .eq('UserID', member);
+
+        if (error) {
+            throw error;
+        }
+        //await interaction.editReply(`You commented <@${member.id}> as “${comment}”`);
         console.log('✅ LogComment.js functioned');
   	} catch (err) {
     	console.error('❌ LogComment.js malfunctioned', err.message);

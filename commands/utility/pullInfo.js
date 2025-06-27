@@ -23,6 +23,8 @@ module.exports = {
 async function pullInfo(member, interaction) {
     try {
         const client = interaction.client;
+        const { createClient } = await import('@supabase/supabase-js');
+        const db = createClient("supabaseUrL", "supabaseKey");
 		const { data, error } = await db
         //(`SELECT * FROM member WHERE "UserID" = $1`, [member.id]);
         .from('member')
@@ -30,7 +32,6 @@ async function pullInfo(member, interaction) {
         .eq('UserID', member.id)
         .single();
         console.log(data);
-        console.log(member.id);
         if (error) {
             throw error;
         }
@@ -38,8 +39,6 @@ async function pullInfo(member, interaction) {
             return interaction.reply(`No info found for ${member.username}.`);
         } else {
             const userInfo = data;
-            console.log(userInfo.LastContactPerson);
-            //782307359309430845
             const lastContact = await client.users.fetch(userInfo.LastContactPerson);
             const memberName = await client.users.fetch(member.id);
             let message =   `User: ${memberName}\n`;

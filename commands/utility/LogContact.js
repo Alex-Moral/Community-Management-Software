@@ -27,6 +27,8 @@ module.exports = {
 async function logContact(member, user) {
   try {
 	const today = new Date().toISOString().split('T')[0];
+	const { createClient } = await import('@supabase/supabase-js');
+    const db = createClient("supabaseUrL", "supabaseKey");
     const {data, error} =  await db
 		.from('member')
 		.update({LastContactDate: today, LastContactPerson: user})
