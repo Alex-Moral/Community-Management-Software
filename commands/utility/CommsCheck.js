@@ -26,14 +26,15 @@ module.exports = {
             await interaction.reply(`Input must be > 0`);
             return;
         }
-
+        
         const { data, error } = await db
-            .from('member')
-            .select('UserID')
-            .lte('LastContactDate', threshold)
-            .lte('LastAttendanceDate', threshold)
-            .order('LastContactDate', {ascending: false})
-            .limit(number);
+        .from('member')
+        .select('UserID')
+        .lte('LastAttendanceDate', threshold)
+        .lte('LastContactDate', threshold)
+        .order('LastContactDate', {ascending: true})
+        .limit(number);
+        
         if(error) {
             console.error(`Error fetching member from db`);
             return;
