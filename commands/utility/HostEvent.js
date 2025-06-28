@@ -101,7 +101,10 @@ module.exports = {
 
         //supabase stuff needs A LOT of error handling
         try {
+            await interaction.deferReply();
             const Today = new Date().toISOString().slice(0, 10);
+            let Promotions = ``;
+            let PromotedPeople = 0;
 
             for (const user of People) {
                 const { data: memberData, error: fetchError } = await db
@@ -113,6 +116,49 @@ module.exports = {
                 if (fetchError) {
                     console.error('Error fetching member:', fetchError);
                     continue;
+                }
+
+                if(memberData.EventsAttended + 1 == 7) {
+                    const { error } = await db
+                    .from('member')
+                    .update('Rank', 'Squire')
+                    .eq('UserID', user)
+
+                    if(error) throw new Error();
+
+                    Promotions += `<@${user}> `;
+                    PromotedPeople++;
+
+                    await user.roles.remove(interaction.guild.roles.cache.get('1123031407728537701')); //Militia
+                    await user.roles.add(interaction.guild.roles.cache.get('1205337225030541384')); //Squire
+                }
+                else if(memberData.EventsAttended + 1 == 3) {
+                    const { error } = await db
+                    .from('member')
+                    .update('Rank', 'Militia')
+                    .eq('UserID', user)
+
+                    if(error) throw new Error();
+
+                    Promotions += `<@${user}> `;
+                    PromotedPeople++;
+
+                    await user.roles.remove(interaction.guild.roles.cache.get('1123032428462747763')); //Recruit
+                    await user.roles.add(interaction.guild.roles.cache.get('1123031407728537701')); //Militia
+                }
+                else if(memberData.EventsAttended + 1 == 1) {
+                    const { error } = await db
+                    .from('member')
+                    .update('Rank', 'Recruit')
+                    .eq('UserID', user)
+
+                    if(error) throw new Error();
+
+                    Promotions += `<@${user}> `;
+                    PromotedPeople++;
+
+                    // await user.roles.remove(interaction.guild.roles.cache.get(''));
+                    await user.roles.add(interaction.guild.roles.cache.get('1123032428462747763')); //Recruit
                 }
 
                 const { data, error: updateError } = await db
@@ -127,6 +173,9 @@ module.exports = {
                 else console.log('member updated successfully:', data);
             }
             console.log('Event hosted successfully!');
+
+            if(PromotedPeople > 1) await interaction.followUp(`${Promotions}have all been promoted! Congrats!`);
+            else if (PromotedPeople == 1) await interaction.followUp(`${Promotions}has been promoted! Congrats!`);
         } 
         catch (err) {
             console.error('Error in host command:', err);
