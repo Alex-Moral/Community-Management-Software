@@ -19,8 +19,8 @@ module.exports = {
             if(error) throw error;
             console.log(`${MemberName} left the server & their row has been deleted`);
         }
-        catch {
-            console.error(`${MemberName} left the server & their row HAS NOT been deleted`);
+        catch (err) {
+            console.error(`${MemberName} left the server & their row HAS NOT been deleted`, err);
         }
     }
 }

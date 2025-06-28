@@ -23,13 +23,13 @@ module.exports = {
                     const { error } = await db
                     .from('member')
                     .update({ [gameName]: true })
-                    .eq('UserId', MemberID)
+                    .eq('UserId', MemberID);
 
                     if(error) throw error;
-                    console.log(`${MemberName} now has ${gameName} role!`);
+                    console.log(`${MemberName} now has ${gameName} role`);
                 }
                 catch (err) {
-                    console.error(`${gameName} was not added to ${MemberName}`);
+                    console.error(`${gameName} was not added to ${MemberName}, ${err}`);
                 }
                 break;
             }
@@ -38,13 +38,13 @@ module.exports = {
                     const { error } = await db
                     .from('member')
                     .update({ [gameName]: false })
-                    .eq('UserId', MemberID)
+                    .eq('UserId', MemberID);
 
                     if(error) throw error;
                     console.log(`${gameName} has been removed from ${MemberName}`);
                 }
                 catch (err) {
-                    console.error(`${gameName} was not removed from ${MemberName}`);
+                    console.error(`${gameName} was not removed from ${MemberName}, ${err}`);
                 }
                 break;
             }

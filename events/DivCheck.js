@@ -12,7 +12,7 @@ module.exports = {
         const Divs = {
             'GrandArmy' : '1275982807801532416',
             'MIA' : '1387167749989466112'
-        }
+        };
         
         for(const [DivName, DivID] of Divs)  {
             const HadRole = oldMember.roles.cache.has(DivID);
@@ -22,13 +22,13 @@ module.exports = {
                     const { error } = await db
                     .from('member')
                     .update({ Div: DivName })
-                    .eq('UserId', MemberID)
+                    .eq('UserId', MemberID);
 
                     if(error) throw error;
-                    console.log(`<@${MemberName}> now has ${DivName}`);
+                    console.log(`${MemberName}> now has ${DivName} role`);
                 }
                 catch (err) {
-                    console.error(`${DivName} was not added to ${MemberName}`);
+                    console.error(`${DivName} was not added to ${MemberName}, ${err}`);
                 }
                 break;
             }
@@ -37,13 +37,13 @@ module.exports = {
                     const { error } = await db
                     .from('member')
                     .update({ Div: null })
-                    .eq('UserId', MemberID)
+                    .eq('UserId', MemberID);
 
                     if(error) throw error;
                     console.log(`${DivName} has been removed from ${MemberName}`);
                 }
                 catch (err) {
-                    console.error(`${DivName} was not removed from ${MemberName}`);
+                    console.error(`${DivName} was not removed from ${MemberName}, ${err}`);
                 }
                 break;
             }
