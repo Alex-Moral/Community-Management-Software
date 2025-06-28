@@ -1,6 +1,6 @@
 //import db from '../../data/db.js';
 const { SlashCommandBuilder } = require('discord.js');
-const db = require('../../data/db.js');
+const { db } = require('../../data/db.js');
 const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
@@ -26,19 +26,17 @@ module.exports = {
 //new function 
 async function logContact(member, user) {
   try {
-	const today = new Date().toISOString().split('T')[0];
-	const { createClient } = await import('@supabase/supabase-js');
-    const db = createClient("supabaseUrL", "supabaseKey");
+	const Today = new Date().toISOString().slice(0, 10);
     const {data, error} =  await db
 		.from('member')
-		.update({LastContactDate: today, LastContactPerson: user})
+		.update({LastContactDate: Today, LastContactPerson: user})
 		.eq('UserID', member);
   		
-	if (error) {
-		throw error;
-	}
-    	console.log('✅ LogContact.js functioned');
-  	} catch (err) {
+	if (error) throw error;
+
+    console.log('✅ LogContact.js functioned');
+  	} 
+	catch (err) {
     	console.error('❌ LogContact.js malfunctioned', err.message);
   	}
 }

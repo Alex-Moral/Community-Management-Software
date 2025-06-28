@@ -1,4 +1,4 @@
-CREATE TABLE Member (
+CREATE TABLE member (
     UserID INTEGER(18),
     Div VARCHAR(100),
     Rank VARCHAR(100),

@@ -38,4 +38,4 @@ async function testConnection() {
   }
 }
 
-module.exports = {db,testConnection};
+module.exports = { db, testConnection };
