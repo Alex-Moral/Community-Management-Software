@@ -8,6 +8,7 @@ module.exports = {
     name: Events.GuildMemberUpdate,
     async execute(oldMember, newMember) {
         const MemberID = newMember.user.id;
+        const MemberName = newMember.user.username;
         const games = {
             'ArcaneOdyssey': '1266097155421241498',
             'Deepwoken': '1266097152480776242',
@@ -25,10 +26,10 @@ module.exports = {
                     .eq('UserId', MemberID)
 
                     if(error) throw error;
-                    console.log(`<@${MemberID}> now has ${gameName} role!`);
+                    console.log(`${MemberName} now has ${gameName} role!`);
                 }
                 catch (err) {
-                    console.error(`${gameName} was not added to <@${MemberID}>`);
+                    console.error(`${gameName} was not added to ${MemberName}`);
                 }
                 break;
             }
@@ -40,10 +41,10 @@ module.exports = {
                     .eq('UserId', MemberID)
 
                     if(error) throw error;
-                    console.log(`${gameName} has been removed from <@${MemberID}>`);
+                    console.log(`${gameName} has been removed from ${MemberName}`);
                 }
                 catch (err) {
-                    console.error(`${gameName} was not removed from <@${MemberID}>`);
+                    console.error(`${gameName} was not removed from ${MemberName}`);
                 }
                 break;
             }

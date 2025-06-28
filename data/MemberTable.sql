@@ -1,5 +1,5 @@
 CREATE TABLE member (
-    UserID INTEGER(18),
+    UserID VARCHAR(18),
     Div VARCHAR(100),
     Rank VARCHAR(100),
     WildWest BOOLEAN,

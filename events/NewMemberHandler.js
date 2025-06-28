@@ -11,18 +11,19 @@ module.exports = {
         const HadRole = oldMember.roles.cache.has(CrossCav);
         const HasRole = newMember.roles.cache.has(CrossCav);
         const MemberID = newMember.user.id;
-
+        const MemberName = newMember.user.username;
+        
         if(!HadRole && HasRole) {
             try {
-                const {data, error } = await db
+                const { error } = await db
                 .from('member')
                 .insert({ UserId: MemberID });
 
                 if(error) throw error;
-                console.log(`<@${MemberID}> has been added to the db!`);
+                console.log(`${MemberName} has been added to the db!`);
             }
             catch (err) {
-                console.error(`<@${MemberID}> HAS NOT been added to the db, ${err}`);
+                console.error(`${MemberName} HAS NOT been added to the db, ${err}`);
             }
         }
     }

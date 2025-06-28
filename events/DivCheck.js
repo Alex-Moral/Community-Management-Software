@@ -8,40 +8,42 @@ module.exports = {
     name: Events.GuildMemberUpdate,
     async execute(oldMember, newMember) {
         const MemberID = newMember.user.id;
-        const GrandArmy = '1275982807801532416';
-        const MIA = '1387167749989466112';
-        const Divs = [GrandArmy, MIA];
+        const MemberName = newMember.user.username;
+        const Divs = {
+            'GrandArmy' : '1275982807801532416',
+            'MIA' : '1387167749989466112'
+        }
         
-        for(const Div of Divs) {
-            const HadRole = oldMember.roles.cache.has(Div);
-            const HasRole = newMember.roles.cache.has(Div);
+        for(const [DivName, DivID] of Divs)  {
+            const HadRole = oldMember.roles.cache.has(DivID);
+            const HasRole = newMember.roles.cache.has(DivID);
             if(!HadRole && HasRole) {
                 try {
-                    const {data, error } = await db
+                    const { error } = await db
                     .from('member')
-                    .update({ Div: Div })
+                    .update({ Div: DivName })
                     .eq('UserId', MemberID)
 
                     if(error) throw error;
-                    console.log(`<@${MemberID}> now has ${Div}`);
+                    console.log(`<@${MemberName}> now has ${DivName}`);
                 }
                 catch (err) {
-                    console.error(`${Div} was not added to <@${MemberID}>`);
+                    console.error(`${DivName} was not added to ${MemberName}`);
                 }
                 break;
             }
             else if(HadRole && !HasRole) {
                 try {
-                    const {data, error } = await db
+                    const { error } = await db
                     .from('member')
                     .update({ Div: null })
                     .eq('UserId', MemberID)
 
                     if(error) throw error;
-                    console.log(`${Div} has been removed from <@${MemberID}>`);
+                    console.log(`${DivName} has been removed from ${MemberName}`);
                 }
                 catch (err) {
-                    console.error(`${Div} was not removed from <@${MemberID}>`);
+                    console.error(`${DivName} was not removed from ${MemberName}`);
                 }
                 break;
             }
