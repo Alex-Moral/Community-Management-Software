@@ -28,6 +28,7 @@ module.exports = {
                 catch (err) {
                     console.error(`${Div} was not added to <@${MemberID}>`);
                 }
+                break;
             }
             else if(HadRole && !HasRole) {
                 try {
@@ -42,6 +43,7 @@ module.exports = {
                 catch (err) {
                     console.error(`${Div} was not removed from <@${MemberID}>`);
                 }
+                break;
             }
         }
     }
