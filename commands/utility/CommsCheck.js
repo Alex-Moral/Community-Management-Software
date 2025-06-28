@@ -1,5 +1,5 @@
 const { SlashCommandBuilder, Client } = require('discord.js');
-const db = require('../../data/db.js');
+const { db } = require('../../data/db.js');
 const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
@@ -15,8 +15,6 @@ module.exports = {
         .setRequired(true)),
 
 	async execute(interaction) {
-        const { createClient } = await import('@supabase/supabase-js');
-        const db = createClient("supabaseUrL", "supabaseKey");
         const guild = interaction.guild;
         const client = interaction.client;
         

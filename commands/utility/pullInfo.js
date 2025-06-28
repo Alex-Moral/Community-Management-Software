@@ -25,16 +25,16 @@ async function pullInfo(member, interaction) {
         const client = interaction.client;
         //(`SELECT * FROM member WHERE "UserID" = $1`, [member.id]);
         const { data, error } = await db
-        .from('member')
-        .select('*')
-        .eq('UserID', member.id)
-        .single();
+            .from('member')
+            .select('*')
+            .eq('UserID', member.id)
+            .single();
         console.log(data);
-        
         if (error) throw error;
         if (!data) return interaction.reply(`No info found for ${member.username}.`);
         else {
             const userInfo = data;
+            console.log(userInfo.LastContactPerson)
             const lastContact = await client.users.fetch(userInfo.LastContactPerson);
             const memberName = await client.users.fetch(member.id);
             let message =   `User: ${memberName}\n`;
