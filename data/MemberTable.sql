@@ -12,5 +12,3 @@ CREATE TABLE member (
     LastContantPerson INTEGER(18),
     Comments VARCHAR(200)
 );
-
-/*Do we need this table, since it is already function in Postgres?*/

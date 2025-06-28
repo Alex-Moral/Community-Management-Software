@@ -12,5 +12,3 @@ CREATE TABLE Events (
     Attendance INTEGER(4),
     Game VARCHAR(6)
 );
-
-/*Do we need this in the VS code?  Keep these tables just for reference, until made in SQL?*/
