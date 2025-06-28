@@ -12,10 +12,31 @@ module.exports = {
     .addIntegerOption(option =>
     option.setName('number')
         .setDescription('how many users you want to contact')
-        .setRequired(true)),
+        .setRequired(true))
+
+    .addStringOption(option =>
+            option.setName('game')
+                .setDescription('the game you are DMing for')
+                .setRequired(false)
+                .addChoices(
+                    { name: 'arcane-odyssey', value: 'ArcaneOdyssey' },
+                    { name: 'deepwoken', value: 'Deepwoken' },
+                    { name: 'the-wild-west', value: 'WildWest' },
+                    { name: 'game-night', value: 'GameNight' }
+                ))
+
+    .addStringOption(option =>
+            option.setName('div')
+                .setDescription('division you are DMing for')
+                .setRequired(false)
+                .addChoices(
+                    { name: 'grand-army', value: '1275982807801532416' }
+                )),
 
 	async execute(interaction) {
 		const number = interaction.options.getInteger('number');
+        const game = interaction.options.getString('game');
+        const div = interaction.options.getString('div');
         const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000
         const threshold = new Date(Date.now() - THIRTY_DAYS)
             .toISOString().split('T')[0];
@@ -27,21 +48,77 @@ module.exports = {
             return;
         }
         
-        const { data, error } = await db
-        .from('member')
-        .select('UserID')
-        .lte('LastAttendanceDate', threshold)
-        .lte('LastContactDate', threshold)
-        .order('LastContactDate', {ascending: true})
-        .limit(number);
-        
-        if(error) {
-            console.error(`Error fetching member from db`);
-            return;
-        }
-
-        let Message = `DM: `;
-        for(const member of data) {
+        if (div && game) {
+            const { data, error } = await db
+            .from('member')
+            .select('UserID')
+            .eq('Div', div)
+            .eq(game, true)
+            .lte('LastAttendanceDate', threshold)
+            .lte('LastContactDate', threshold)
+            .order('LastContactDate', {ascending: true})
+            .limit(number);
+            if(error) {
+                console.error(`Error fetching member from db`);
+                return;
+            }
+            let Message = `DM: `;
+            for(const member of data) {
+                const memberID = member?.UserID;
+                    if (memberID) {
+                        Message += `<@${memberID}> `;
+                        console.log(`${memberID} added to the message!`)
+                    }
+                    else {
+                        console.warn(`Member ID missing`, member)
+                        continue;
+                    }
+                console.log(`Random member ${memberID} fetched`);
+            }
+            await interaction.reply(`${Message}`);
+        } else if (div) {
+            const { data, error } = await db
+            .from('member')
+            .select('UserID')
+            .eq('Div', div)
+            .lte('LastAttendanceDate', threshold)
+            .lte('LastContactDate', threshold)
+            .order('LastContactDate', {ascending: true})
+            .limit(number);
+            if(error) {
+                console.error(`Error fetching member from db`);
+                return;
+            }
+            //make these let Message . . . blocks of code a function.  add const data as a parameter
+            let Message = `DM: `;
+            for(const member of data) {
+                    const memberID = member?.UserID;
+                    if (memberID) {
+                        Message += `<@${memberID}> `;
+                        console.log(`${memberID} added to the message!`)
+                    }
+                    else {
+                        console.warn(`Member ID missing`, member)
+                        continue;
+                    }
+                console.log(`Random member ${memberID} fetched`);
+            }
+            await interaction.reply(`${Message}`);
+        } else if (game) {
+            const { data, error } = await db
+            .from('member')
+            .select('UserID')
+            .eq(game, true)
+            .lte('LastAttendanceDate', threshold)
+            .lte('LastContactDate', threshold)
+            .order('LastContactDate', {ascending: true})
+            .limit(number);
+            if(error) {
+                console.error(`Error fetching member from db`);
+                return;
+            }
+            let Message = `DM: `;
+            for(const member of data) {
                 const memberID = member?.UserID;
                 if (memberID) {
                     Message += `<@${memberID}> `;
@@ -53,7 +130,34 @@ module.exports = {
                 }
                 console.log(`Random member ${memberID} fetched`);
             }
-        await interaction.reply(`${Message}`);
+            await interaction.reply(`${Message}`);
+        } else {
+            const { data, error } = await db
+            .from('member')
+            .select('UserID')
+            .lte('LastAttendanceDate', threshold)
+            .lte('LastContactDate', threshold)
+            .order('LastContactDate', {ascending: true})
+            .limit(number);
+            if(error) {
+                console.error(`Error fetching member from db`);
+                return;
+            }
+            let Message = `DM: `;
+            for(const member of data) {
+                const memberID = member?.UserID;
+                if (memberID) {
+                    Message += `<@${memberID}> `;
+                    console.log(`${memberID} added to the message!`)
+                }
+                else {
+                    console.warn(`Member ID missing`, member)
+                    continue;
+                }
+                console.log(`Random member ${memberID} fetched`);
+            }
+            await interaction.reply(`${Message}`);
+        }
     }
 }
 
