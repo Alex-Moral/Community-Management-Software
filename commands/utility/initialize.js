@@ -18,13 +18,13 @@ module.exports = {
     async execute(interaction) {
         //tells discord that this command is going to need longer than 3 seconds
         await interaction.deferReply();
-        
+
         //preliminary stuff
         const client = interaction.client;
         await interaction.deferReply();
         const guild = interaction.guild;
         await guild.members.fetch();
-        const members = guild.members.cache;
+        const members = guild.members.cache.filter(member => !member.user.bot);
         // iterates through all members 
         members.forEach(member => {
             //we should comment this console.log out before we do the real deal
