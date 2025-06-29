@@ -21,7 +21,6 @@ module.exports = {
 
         //preliminary stuff
         const client = interaction.client;
-        await interaction.deferReply();
         const guild = interaction.guild;
         await guild.members.fetch();
         const members = guild.members.cache.filter(member => !member.user.bot);
