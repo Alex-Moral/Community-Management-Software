@@ -34,8 +34,11 @@ async function pullInfo(member, interaction) {
         if (!data) return interaction.reply(`No info found for ${member.username}.`);
         else {
             const userInfo = data;
-            console.log(userInfo.LastContactPerson)
-            const lastContact = await client.users.fetch(userInfo.LastContactPerson);
+            console.log(userInfo.lastContactPerson)
+            const lastContact = 'No one';
+            if (userInfo.LastContactPerson) {
+                lastContact = await client.users.fetch(userInfo.LastContactPerson);
+            }
             const memberName = await client.users.fetch(member.id);
             let message =   `User: ${memberName}\n`;
             message +=      `Division: ${userInfo.Div || 'None'}\n`;
@@ -47,7 +50,7 @@ async function pullInfo(member, interaction) {
             message +=      `EventsAttended: ${userInfo.EventsAttended}\n`;
             message +=      `Last Attendance Date: ${userInfo.LastAttendanceDate || 'N/A'}\n`;
             message +=      `Last Contact Date: ${userInfo.LastContactDate || 'N/A'}\n`;
-            message +=      `Last Contact Person: ${lastContact || 'No one'}\n`;
+            message +=      `Last Contact Person: ${lastContact}\n`;
             message +=      `Comment: ${userInfo.Comments || ''}`;
 
             await interaction.reply(`${message}`);
