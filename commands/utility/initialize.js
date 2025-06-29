@@ -16,15 +16,18 @@ module.exports = {
 	.setName('initialize')
 	.setDescription('initially auto-generates entire database for the server'),
     async execute(interaction) {
+        //preliminary stuff
         const client = interaction.client;
         await interaction.deferReply();
         const guild = interaction.guild;
         await guild.members.fetch();
         const members = guild.members.cache;
-        // 5) You can now iterate:
+        // iterates through all members 
         members.forEach(member => {
+            //we should comment this console.log out before we do the real deal
+            //otherwise terminal is gonna explode lol
             console.log(member.id, member.user.username, member.roles.cache.map(r => r.name));
-            // …or build your database logic…
+            // database logic
             initialize(member);
         });
         await interaction.editReply(`✅ Loaded ${members.size} members into the database.`);
@@ -33,10 +36,14 @@ module.exports = {
 
 async function initialize(member) {
     try {
+        //a map of the names of every role member has
         const roleNames = member.roles.cache.map(r => r.name);
+        //calculates the exact date thirty one days ago
         const THIRTY_ONE_DAYS = 31 * 24 * 60 * 60 * 1000
         const threshold = new Date(Date.now() - THIRTY_ONE_DAYS)
             .toISOString().split('T')[0];
+        //places member onto database with contact/attendance date set to 31 days ago
+        //if member is already there, it will only replace the dates
         const { data, error } = await db
             .from('member')
             .upsert({
@@ -46,6 +53,7 @@ async function initialize(member) {
             })
             .select();
         if (error) throw error;
+        //next 3 if statements fill the game role columns
         if (roleNames.includes('Arcane Odyssey')) {
             const { data, error } = await db
                 .from('member')
@@ -74,6 +82,7 @@ async function initialize(member) {
                 .eq('UserID', member.id);
             if (error) throw error;
         }
+        //next set of if statements set up rank columns, with proper events attended number
         if (roleNames.includes('Lord') || roleNames.includes('Captain') || roleNames.includes('Knight')) {
             const { data, error } = await db
                 .from('member')
@@ -118,6 +127,7 @@ async function initialize(member) {
                 .eq('UserID', member.id);
             if (error) throw error;
         }
+        //same thing, but for divs
         if (roleNames.includes('Grand Army')) {
             const { data, error } = await db
                 .from('member')
