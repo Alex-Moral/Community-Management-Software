@@ -7,6 +7,8 @@ console.log(`${path.basename(__filename)} Loaded!`);
 module.exports = {
     name: Events.GuildMemberUpdate,
     async execute(oldMember, newMember) {
+        if (newMember.user.bot) return;
+
         const CrossCav = '1123033790030299157';
         const HadRole = oldMember.roles.cache.has(CrossCav);
         const HasRole = newMember.roles.cache.has(CrossCav);

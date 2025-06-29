@@ -7,6 +7,8 @@ console.log(`${path.basename(__filename)} Loaded!`);
 module.exports = {
     name: Events.GuildMemberUpdate,
     async execute(oldMember, newMember) {
+        if (newMember.user.bot) return;
+
         const MemberID = newMember.user.id;
         const MemberName = newMember.user.username;
         const games = {
