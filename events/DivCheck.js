@@ -19,7 +19,7 @@ module.exports = {
             'GrandArmy' : '1275982807801532416',
             'MIA' : '1387167749989466112'
         };
-        
+        console.log('Divs:', Divs, 'typeof:', typeof Divs, 'isArray:', Array.isArray(Divs));
         for(const [DivName, DivID] of Divs)  {
             const HadRole = oldMember.roles.cache.has(DivID);
             const HasRole = newMember.roles.cache.has(DivID);

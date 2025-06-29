@@ -30,7 +30,9 @@ module.exports = {
             //otherwise terminal is gonna explode lol
             console.log(member.id, member.user.username, member.roles.cache.map(r => r.name));
             // database logic
-            initialize(member);
+            if(!member.roles.cache.map(r => r.name).includes('Ally')) {
+                initialize(member);
+            }
         });
         await interaction.editReply(`✅ Loaded ${members.size} members into the database.`);
     }

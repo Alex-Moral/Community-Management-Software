@@ -30,14 +30,16 @@ module.exports = {
                 .setDescription('division you are DMing for')
                 .setRequired(false)
                 .addChoices(
-                    { name: 'grand-army', value: '1275982807801532416' }
+                    { name: 'grand-army', value: 'GrandArmy' }
                 )),
 
 	async execute(interaction) {
+        console.log(interaction.options.getString('div'));
 		const number = interaction.options.getInteger('number');
         const game = interaction.options.getString('game');
         const div = interaction.options.getString('div');
-        const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000
+        console.log(div);
+        const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000;
         const threshold = new Date(Date.now() - THIRTY_DAYS)
             .toISOString().split('T')[0];
         let Message = `DM: `;
@@ -75,6 +77,7 @@ module.exports = {
                 .lte('LastContactDate', threshold)
                 .order('LastContactDate', {ascending: true})
                 .limit(number);
+            console.log(div);
             if(error) {
                 console.error(`Error fetching member from db`);
                 return;
