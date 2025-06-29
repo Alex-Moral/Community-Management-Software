@@ -20,32 +20,40 @@ module.exports = {
         ),
     async execute(interaction) {
         const member = interaction.options.getUser('member');
+        const memberid = member.id;
         const comment = interaction.options.getString('comment')
-        logComment(member.id,comment,interaction);
+        
+        const { error } = await db
+            .from('member')
+            .update({Comments: comment})
+            .eq('UserID', memberid);
+
+        if (error) {
+            console.error(`❌ LogComment.js malfunctioned: ${error}`);
+        }
+        console.log('✅ LogComment.js functioned');
+
         interaction.reply(`You commented ${member} as "${comment}"`);
         console.log('LogComment.js executed');
     },
 };
 
-async function logComment(member,comment,interaction) {
-    try {
-    	/*
-            `UPDATE public.member 
-            SET "Comments" = $1 
-            WHERE "UserID" = $2`,
-            [comment, member.id]);
-            */
-		const { data, error } = await db
-            .from('member')
-            .update({Comments: comment})
-            .eq('UserID', member);
+// async function logComment(member,comment,interaction) {
+//     try {
+//     	/*
+//             `UPDATE public.member 
+//             SET "Comments" = $1 
+//             WHERE "UserID" = $2`,
+//             [comment, member.id]);
+//             */
+		
 
-        if (error) {
-            throw error;
-        }
-        //await interaction.editReply(`You commented <@${member.id}> as “${comment}”`);
-        console.log('✅ LogComment.js functioned');
-  	} catch (err) {
-    	console.error('❌ LogComment.js malfunctioned', err.message);
-  	}
-}
+//          {
+//             throw error;
+//         }
+//         //await interaction.editReply(`You commented <@${member.id}> as “${comment}”`);
+        
+//   	} catch (err) {
+    	
+//   	}
+// }
