@@ -30,6 +30,7 @@ module.exports = {
 
         if (error) {
             console.error(`❌ LogComment.js malfunctioned: ${error}`);
+            return;
         }
         console.log('✅ LogComment.js functioned');
 

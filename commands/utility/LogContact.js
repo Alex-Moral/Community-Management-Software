@@ -1,4 +1,3 @@
-//import db from '../../data/db.js';
 const { SlashCommandBuilder } = require('discord.js');
 const { db } = require('../../data/db.js');
 const path = require('path');
@@ -15,31 +14,38 @@ module.exports = {
 				.setRequired(true)
 	),
 	async execute(interaction) {
-		const member = interaction.options.getUser('member').id;
-		const user = interaction.user.id;
-		await logContact(member, user);
+		const MemberID = interaction.options.getUser('member').id;
+		const User = interaction.user.id;
+		const Today = new Date().toISOString().slice(0, 10);
+
+		const { error } =  await db
+			.from('member')
+			.update({LastContactDate: Today, LastContactPerson: User})
+			.eq('UserID', MemberID);
+  		
+		if (error) {
+			console.error(`❌ LogContact.js malfunctioned: ${error}`);
+			return;
+		}
+		console.log('✅ LogContact.js functioned');
+
 		interaction.reply(`You DM'd ${interaction.options.getUser('member')}`);
 		console.log('LogContact.js executed');
 	},
 };
 
-//new function 
-async function logContact(member, user) {
-  try {
-	const Today = new Date().toISOString().slice(0, 10);
-    const {data, error} =  await db
-		.from('member')
-		.update({LastContactDate: Today, LastContactPerson: user})
-		.eq('UserID', member);
-  		
-	if (error) throw error;
+// //new function 
+// async function logContact(member, user) {
+//   try {
+	
+//      throw error;
 
-    console.log('✅ LogContact.js functioned');
-  	} 
-	catch (err) {
-    	console.error('❌ LogContact.js malfunctioned', err.message);
-  	}
-}
+    
+//   	} 
+// 	catch (err) {
+    	
+//   	}
+// }
 
 //old function
 /*async function logContact(member, user) {
