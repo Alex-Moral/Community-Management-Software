@@ -8,6 +8,10 @@ module.exports = {
     name: Events.GuildMemberUpdate,
     async execute(oldMember, newMember) {
         if (newMember.user.bot) return;
+        if (newMember.roles.cache.has(1196238663009452143)) return; //ally
+        if (newMember.roles.cache.has(1252412464134361199)) return; //visitor
+        if (newMember.roles.cache.has(1123035907193307316)) return; //Foreign Diplomat
+        if (newMember.roles.cache.has(1123037220643815424)) return; //Foreigner
 
         const MemberID = newMember.user.id;
         const MemberName = newMember.user.username;

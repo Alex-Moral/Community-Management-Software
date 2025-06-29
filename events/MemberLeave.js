@@ -7,8 +7,6 @@ console.log(`${path.basename(__filename)} Loaded!`);
 module.exports = {
     name: Events.GuildMemberRemove,
     async execute(interaction) {
-        if (newMember.user.bot) return;
-
         const MemberID = interaction.id;
         const MemberName = newMember.user.username;
 
