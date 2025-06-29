@@ -16,6 +16,9 @@ module.exports = {
 	.setName('initialize')
 	.setDescription('initially auto-generates entire database for the server'),
     async execute(interaction) {
+        //tells discord that this command is going to need longer than 3 seconds
+        await interaction.deferReply();
+        
         //preliminary stuff
         const client = interaction.client;
         await interaction.deferReply();
