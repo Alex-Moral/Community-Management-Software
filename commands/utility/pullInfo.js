@@ -15,24 +15,21 @@ module.exports = {
         ),
     async execute(interaction) {
         const member = interaction.options.getUser('member');
-        pullInfo(member, interaction);
-        console.log('PullInfo.js executed');
-    },
-};
-
-async function pullInfo(member, interaction) {
-    try {
         const client = interaction.client;
-        //(`SELECT * FROM member WHERE "UserID" = $1`, [member.id]);
-        const { data, error } = await db
-            .from('member')
-            .select('*')
-            .eq('UserID', member.id)
-            .single();
-        console.log(data);
-        if (error) throw error;
-        if (!data) return interaction.reply(`No info found for ${member.username}.`);
-        else {
+
+        try {
+            const { data, error } = await db
+                .from('member')
+                .select('*')
+                .eq('UserID', member.id)
+                .single();
+            if (!data) {
+                await interaction.reply(`No info found for ${member.username}.`);
+                console.error('No data on user requested.');
+                return;
+            }
+            if (error) throw error;
+
             const userInfo = data;
             console.log(userInfo.lastContactPerson)
             const lastContact = 'No one';
@@ -54,10 +51,15 @@ async function pullInfo(member, interaction) {
             message +=      `Comment: ${userInfo.Comments || ''}`;
 
             await interaction.reply(`${message}`);
+            console.log('✅ PullInfo.js functioned')
+        } 
+        catch (err) {
+            console.error('❌ PullInfo.js malfunctioned', err.message);
         }
-        console.log('✅ PullInfo.js functioned')
-  	} 
-    catch (err) {
-        console.error('❌ PullInfo.js malfunctioned', err.message);
-  	}
-}
+        console.log('PullInfo.js executed');
+    },
+};
+
+// async function pullInfo(member, interaction) {
+    
+// }
