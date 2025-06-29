@@ -32,7 +32,7 @@ module.exports = {
 
             const userInfo = data;
             console.log(userInfo.lastContactPerson)
-            const lastContact = 'No one';
+            let lastContact = 'No one';
             if (userInfo.LastContactPerson) {
                 lastContact = await client.users.fetch(userInfo.LastContactPerson);
             }
