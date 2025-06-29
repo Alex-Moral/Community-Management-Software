@@ -46,7 +46,7 @@ async function initialize(member) {
             .toISOString().split('T')[0];
         //places member onto database with contact/attendance date set to 31 days ago
         //if member is already there, it will only replace the dates
-        const { data, error } = await db
+        const { error } = await db
             .from('member')
             .upsert({
                 UserID: member.id,
@@ -57,28 +57,28 @@ async function initialize(member) {
         if (error) throw error;
         //next 3 if statements fill the game role columns
         if (roleNames.includes('Arcane Odyssey')) {
-            const { data, error } = await db
+            const { error } = await db
                 .from('member')
                 .update({ArcaneOdyssey: true})
                 .eq('UserID', member.id);
             if (error) throw error;
         }
         if (roleNames.includes('Wild West')) {
-            const { data, error } = await db
+            const { error } = await db
                 .from('member')
                 .update({WildWest: true})
                 .eq('UserID', member.id);
             if (error) throw error;
         }
         if (roleNames.includes('Deepwoken')) {
-            const { data, error } = await db
+            const { error } = await db
                 .from('member')
                 .update({Deepwoken: true})
                 .eq('UserID', member.id);
             if (error) throw error;
         }
         if (roleNames.includes('Gamenights')) {
-            const { data, error } = await db
+            const { error } = await db
                 .from('member')
                 .update({GameNight: true})
                 .eq('UserID', member.id);
@@ -86,44 +86,44 @@ async function initialize(member) {
         }
         //next set of if statements set up rank columns, with proper events attended number
         if (roleNames.includes('Lord') || roleNames.includes('Captain') || roleNames.includes('Knight')) {
-            const { data, error } = await db
+            const { error } = await db
                 .from('member')
                 .update({EventsAttended: 8})
                 .eq('UserID', member.id);
             if (error) throw error;
             if (roleNames.includes('Lord')) {
-                const { data, error } = await db
+                const { error } = await db
                     .from('member')
                     .update({Rank: 'Lord'})
                     .eq('UserID', member.id);
                 if (error) throw error;
             } else if (roleNames.includes('Captain')) {
-                const { data, error } = await db
+                const { error } = await db
                     .from('member')
                     .update({Rank: 'Captain'})
                     .eq('UserID', member.id);
                 if (error) throw error;
             } else {
-                const { data, error } = await db
+                const { error } = await db
                     .from('member')
-                    .update({Rank: 'Captain'})
+                    .update({Rank: 'Knight'})
                     .eq('UserID', member.id);
                 if (error) throw error;
             }
         } else if (roleNames.includes('Squire')) {
-            const { data, error } = await db
+            const { error } = await db
                 .from('member')
                 .update({EventsAttended: 7, Rank: 'Squire'})
                 .eq('UserID', member.id);
             if (error) throw error;
         } else if (roleNames.includes('Militia')) {
-            const { data, error } = await db
+            const { error } = await db
                 .from('member')
                 .update({EventsAttended: 3, Rank: 'Militia'})
                 .eq('UserID', member.id);
             if (error) throw error;
         } else if (roleNames.includes('Recruit')) {
-            const { data, error } = await db
+            const { error } = await db
                 .from('member')
                 .update({EventsAttended: 1, Rank: 'Recruit'})
                 .eq('UserID', member.id);
@@ -131,13 +131,13 @@ async function initialize(member) {
         }
         //same thing, but for divs
         if (roleNames.includes('Grand Army')) {
-            const { data, error } = await db
+            const { error } = await db
                 .from('member')
                 .update({Div: 'GrandArmy'})
                 .eq('UserID', member.id);
             if (error) throw error;
         } else if (roleNames.includes('MIA')) {
-            const { data, error } = await db
+            const { error } = await db
                 .from('member')
                 .update({Div: 'MIA'})
                 .eq('UserID', member.id);
