@@ -25,6 +25,12 @@ Updates the last contact of a user to the current date and logs who contacted th
 ### LogComment
 Allows the user to add a comment to a member in the database.
 
+### UpdateRank
+Updates the rank of a member to what the user chose
+
+### UpdateEvents
+Updates the amount of events attended based on what the user chose
+
 ### PullUserInfo
 Shows all information in the database about a certain user.
 
