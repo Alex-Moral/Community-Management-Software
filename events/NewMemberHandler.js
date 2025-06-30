@@ -25,7 +25,7 @@ module.exports = {
                 console.log(`${MemberName} has been added to the db!`);
             }
             catch (err) {
-                console.error(`${MemberName} HAS NOT been added to the db, ${err}`);
+                console.error(`${MemberName} HAS NOT been added to the db`, err);
             }
         }
     }

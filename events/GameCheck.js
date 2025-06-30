@@ -15,11 +15,12 @@ module.exports = {
 
         const MemberID = newMember.user.id;
         const MemberName = newMember.user.username;
-        const games = {
-            'ArcaneOdyssey': '1266097155421241498',
-            'Deepwoken': '1266097152480776242',
-            'WildWest': '1266097154087452743'
-        };
+        const games = new Map([
+            ['ArcaneOdyssey', '1266097155421241498'],
+            ['Deepwoken', '1266097152480776242'],
+            ['WildWest', '1266097154087452743']
+        ]);
+
         
         for(const [gameName, roleId] of Object.entries(games)) {
             const HadRole = oldMember.roles.cache.has(roleId);
@@ -29,13 +30,13 @@ module.exports = {
                     const { error } = await db
                     .from('member')
                     .update({ [gameName]: true })
-                    .eq('UserId', MemberID);
+                    .eq('UserID', MemberID);
 
                     if(error) throw error;
                     console.log(`${MemberName} now has ${gameName} role`);
                 }
                 catch (err) {
-                    console.error(`${gameName} was not added to ${MemberName}, ${err}`);
+                    console.error(`${gameName} was not added to ${MemberName}`, err);
                 }
                 break;
             }
@@ -44,13 +45,13 @@ module.exports = {
                     const { error } = await db
                     .from('member')
                     .update({ [gameName]: false })
-                    .eq('UserId', MemberID);
+                    .eq('UserID', MemberID);
 
                     if(error) throw error;
                     console.log(`${gameName} has been removed from ${MemberName}`);
                 }
                 catch (err) {
-                    console.error(`${gameName} was not removed from ${MemberName}, ${err}`);
+                    console.error(`${gameName} was not removed from ${MemberName}`, err);
                 }
                 break;
             }

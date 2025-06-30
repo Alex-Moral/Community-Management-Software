@@ -15,11 +15,11 @@ module.exports = {
 
         const MemberID = newMember.user.id;
         const MemberName = newMember.user.username;
-        const Divs = {
-            'GrandArmy' : '1275982807801532416',
-            'MIA' : '1387167749989466112'
-        };
-        console.log('Divs:', Divs, 'typeof:', typeof Divs, 'isArray:', Array.isArray(Divs));
+        const Divs = new Map([
+            ['GrandArmy', '1275982807801532416'],
+            ['MIA', '1387167749989466112']
+        ]);
+
         for(const [DivName, DivID] of Divs)  {
             const HadRole = oldMember.roles.cache.has(DivID);
             const HasRole = newMember.roles.cache.has(DivID);
@@ -27,14 +27,14 @@ module.exports = {
                 try {
                     const { error } = await db
                     .from('member')
-                    .update({ Div: DivName })
-                    .eq('UserId', MemberID);
+                    .update({ 'Div': DivName })
+                    .eq('UserID', MemberID);
 
                     if(error) throw error;
-                    console.log(`${MemberName}> now has ${DivName} role`);
+                    console.log(`${MemberName} now has ${DivName} role`);
                 }
                 catch (err) {
-                    console.error(`${DivName} was not added to ${MemberName}, ${err}`);
+                    console.error(`${DivName} was not added to ${MemberName}`, err);
                 }
                 break;
             }
@@ -42,14 +42,14 @@ module.exports = {
                 try {
                     const { error } = await db
                     .from('member')
-                    .update({ Div: null })
-                    .eq('UserId', MemberID);
+                    .update({ 'Div': null })
+                    .eq('UserID', MemberID);
 
                     if(error) throw error;
                     console.log(`${DivName} has been removed from ${MemberName}`);
                 }
                 catch (err) {
-                    console.error(`${DivName} was not removed from ${MemberName}, ${err}`);
+                    console.error(`${DivName} was not removed from ${MemberName}:`, err);
                 }
                 break;
             }
