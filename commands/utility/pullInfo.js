@@ -31,11 +31,10 @@ module.exports = {
             if (error) throw error;
 
             const userInfo = data;
-            console.log(userInfo.lastContactPerson)
+            console.log(userInfo.lastContactPerson);
             let lastContact = 'No one';
-            if (userInfo.LastContactPerson) {
-                lastContact = await client.users.fetch(userInfo.LastContactPerson);
-            }
+            if (userInfo.LastContactPerson) lastContact = await client.users.fetch(userInfo.LastContactPerson);
+
             const memberName = await client.users.fetch(member.id);
             let message =   `User: ${memberName}\n`;
             message +=      `Division: ${userInfo.Div || 'None'}\n`;
@@ -54,7 +53,7 @@ module.exports = {
             console.log('✅ PullInfo.js functioned')
         } 
         catch (err) {
-            console.error('❌ PullInfo.js malfunctioned', err.message);
+            console.error('❌ PullInfo.js malfunctioned', err);
         }
         console.log('PullInfo.js executed');
     },

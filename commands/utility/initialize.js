@@ -148,6 +148,6 @@ async function initialize(member) {
         console.log(member.id);
         console.log('✅ PullInfo.js functioned');
     } catch (err) {
-        console.error('❌ initialize.js malfunctioned', err.message);
+        console.error('❌ initialize.js malfunctioned', err);
     }
 }
