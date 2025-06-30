@@ -59,6 +59,7 @@ module.exports = {
         const userMentionRegex = /<@!?(\d+)>/g;
         let People = [Host];
         let match;
+        console.log(People);
 
         //initilized with the title & host
         let EventMessage = `${Title}\nHost: <@${Host}>\n`;
@@ -101,7 +102,7 @@ module.exports = {
 
         //supabase stuff needs A LOT of error handling
         try {
-            await interaction.deferReply();
+            //await interaction.deferReply();
             const Today = new Date().toISOString().slice(0, 10);
             let Promotions = ``;
             let PromotedPeople = 0;
@@ -112,7 +113,7 @@ module.exports = {
                     .select('EventsAttended')
                     .eq('UserID', user)
                     .single();
-
+                console.log(user);
                 if (fetchError) {
                     console.error('Error fetching member:', fetchError);
                     continue;
