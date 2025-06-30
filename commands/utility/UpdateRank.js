@@ -14,7 +14,7 @@ module.exports = {
                 .setRequired(true)
         )
         .addStringOption(option =>
-            option.setName('Rank')
+            option.setName('rank')
                 .setDescription('rank you want the member to be')
                 .setRequired(true)
                 .addChoices(
@@ -29,7 +29,6 @@ module.exports = {
         const member = interaction.options.getUser('member');
         const memberid = member.id;
         const Rank = interaction.options.getString('rank');
-        
         const { error } = await db
             .from('member')
             .update({'Rank': Rank})
@@ -41,6 +40,6 @@ module.exports = {
         }
         console.log('✅ UpdateRank.js functioned');
 
-        interaction.reply(`You updated ${member} to ${rank}`);
+        interaction.reply(`You updated ${member} to ${Rank}`);
     },
 };

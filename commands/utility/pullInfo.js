@@ -16,6 +16,7 @@ module.exports = {
     async execute(interaction) {
         const member = interaction.options.getUser('member');
         const client = interaction.client;
+        let realMessage = `pullInfo didn't work :(`;
 
         try {
             const { data, error } = await db
@@ -31,7 +32,6 @@ module.exports = {
             if (error) throw error;
 
             const userInfo = data;
-            console.log(userInfo.lastContactPerson);
             let lastContact = 'No one';
             if (userInfo.LastContactPerson) lastContact = await client.users.fetch(userInfo.LastContactPerson);
 
@@ -49,12 +49,13 @@ module.exports = {
             message +=      `Last Contact Person: ${lastContact}\n`;
             message +=      `Comment: ${userInfo.Comments || ''}`;
 
-            await interaction.reply(`${message}`);
+            realMessage = message;
             console.log('✅ PullInfo.js functioned')
         } 
         catch (err) {
             console.error('❌ PullInfo.js malfunctioned', err);
         }
+        interaction.reply(`${realMessage}`);
         console.log('PullInfo.js executed');
     },
 };
