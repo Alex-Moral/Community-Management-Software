@@ -21,7 +21,7 @@ module.exports = {
     async execute(interaction) {
         const member = interaction.options.getUser('member');
         const memberid = member.id;
-        const comment = interaction.options.getString('comment')
+        const comment = interaction.options.getString('comment');
         
         const { error } = await db
             .from('member')
@@ -29,7 +29,7 @@ module.exports = {
             .eq('UserID', memberid);
 
         if (error) {
-            console.error(`❌ LogComment.js malfunctioned: ${error}`);
+            console.error(`❌ LogComment.js malfunctioned`, error);
             return;
         }
         console.log('✅ LogComment.js functioned');

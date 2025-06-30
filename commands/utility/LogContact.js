@@ -24,7 +24,7 @@ module.exports = {
 			.eq('UserID', MemberID);
   		
 		if (error) {
-			console.error(`❌ LogContact.js malfunctioned: ${error}`);
+			console.error(`❌ LogContact.js malfunctioned`, error);
 			return;
 		}
 		console.log('✅ LogContact.js functioned');
