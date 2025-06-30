@@ -23,12 +23,18 @@ module.exports = {
         const HasRole = newMember.roles.cache.has(CrossCav);
         const MemberID = newMember.user.id;
         const MemberName = newMember.user.username;
+        const ThrityOneDays = 30 * 24 * 60 * 60 * 1000;
+        const ThrityDaysAgo = new Date(Date.now() - ThrityOneDays).toISOString().slice(0, 10);
         
         if(!HadRole && HasRole) {
             try {
                 const { error } = await db
                 .from('member')
-                .insert({ 'UserID': MemberID });
+                .insert(
+                    { 'UserID': MemberID },
+                    { 'LastAttendanceDate': ThrityDaysAgo },
+                    { 'LastContantDate': ThrityDaysAgo }
+                );
 
                 if(error) throw error;
                 console.log(`${MemberName} has been added to the db!`);
