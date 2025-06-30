@@ -14,10 +14,17 @@ module.exports = {
                 .setRequired(true)
         )
         .addStringOption(option =>
-            option.setName('rank')
-                .setDescription('The rank you want to set')
+            option.setName('Rank')
+                .setDescription('rank you want the member to be')
                 .setRequired(true)
-        ),
+                .addChoices(
+                    { name: 'Recruit', value: 'Recruit' },
+                    { name: 'Militia', value: 'Militia' },
+                    { name: 'Squire', value: 'Squire' },
+                    { name: 'Knight', value: 'Knight' },
+                    { name: 'Captain', value: 'Captain'},
+                    { name: 'Lord', value: 'Lord'}
+                )),
     async execute(interaction) {
         const member = interaction.options.getUser('member');
         const memberid = member.id;
