@@ -48,103 +48,105 @@ async function initialize(member) {
             .toISOString().split('T')[0];
         //places member onto database with contact/attendance date set to 31 days ago
         //if member is already there, it will only replace the dates
-        const { error } = await db
-            .from('member')
-            .upsert({
-                UserID: member.id,
-                LastContactDate: threshold,
-                LastAttendanceDate: threshold
-            })
-            .select();
-        if (error) throw error;
-        //next 3 if statements fill the game role columns
-        if (roleNames.includes('Arcane Odyssey')) {
+        if (!roleNames.includes('Ally')) {
             const { error } = await db
                 .from('member')
-                .update({ArcaneOdyssey: true})
-                .eq('UserID', member.id);
+                .upsert({
+                    UserID: member.id,
+                    LastContactDate: threshold,
+                    LastAttendanceDate: threshold
+                })
+                .select();
             if (error) throw error;
-        }
-        if (roleNames.includes('Wild West')) {
+        //next 3 if statements fill the game role columns
+            if (roleNames.includes('Arcane Odyssey')) {
+                const { error } = await db
+                    .from('member')
+                    .update({ArcaneOdyssey: true})
+                    .eq('UserID', member.id);
+                if (error) throw error;
+            }
+            if (roleNames.includes('Wild West')) {
             const { error } = await db
                 .from('member')
                 .update({WildWest: true})
                 .eq('UserID', member.id);
             if (error) throw error;
-        }
-        if (roleNames.includes('Deepwoken')) {
-            const { error } = await db
-                .from('member')
-                .update({Deepwoken: true})
-                .eq('UserID', member.id);
-            if (error) throw error;
-        }
-        if (roleNames.includes('Gamenights')) {
-            const { error } = await db
-                .from('member')
-                .update({GameNight: true})
-                .eq('UserID', member.id);
-            if (error) throw error;
-        }
-        //next set of if statements set up rank columns, with proper events attended number
-        if (roleNames.includes('Lord') || roleNames.includes('Captain') || roleNames.includes('Knight')) {
-            const { error } = await db
-                .from('member')
-                .update({EventsAttended: 8})
-                .eq('UserID', member.id);
-            if (error) throw error;
-            if (roleNames.includes('Lord')) {
+            }
+            if (roleNames.includes('Deepwoken')) {
                 const { error } = await db
                     .from('member')
-                    .update({Rank: 'Lord'})
-                    .eq('UserID', member.id);
-                if (error) throw error;
-            } else if (roleNames.includes('Captain')) {
-                const { error } = await db
-                    .from('member')
-                    .update({Rank: 'Captain'})
-                    .eq('UserID', member.id);
-                if (error) throw error;
-            } else {
-                const { error } = await db
-                    .from('member')
-                    .update({Rank: 'Knight'})
+                    .update({Deepwoken: true})
                     .eq('UserID', member.id);
                 if (error) throw error;
             }
-        } else if (roleNames.includes('Squire')) {
-            const { error } = await db
-                .from('member')
-                .update({EventsAttended: 7, Rank: 'Squire'})
-                .eq('UserID', member.id);
-            if (error) throw error;
-        } else if (roleNames.includes('Militia')) {
-            const { error } = await db
-                .from('member')
-                .update({EventsAttended: 3, Rank: 'Militia'})
-                .eq('UserID', member.id);
-            if (error) throw error;
-        } else if (roleNames.includes('Recruit')) {
-            const { error } = await db
-                .from('member')
-                .update({EventsAttended: 1, Rank: 'Recruit'})
-                .eq('UserID', member.id);
-            if (error) throw error;
-        }
+            if (roleNames.includes('Gamenights')) {
+                const { error } = await db
+                    .from('member')
+                    .update({GameNight: true})
+                    .eq('UserID', member.id);
+                if (error) throw error;
+            }
+        //next set of if statements set up rank columns, with proper events attended number
+            if (roleNames.includes('Lord') || roleNames.includes('Captain') || roleNames.includes('Knight')) {
+                const { error } = await db
+                    .from('member')
+                    .update({EventsAttended: 8})
+                    .eq('UserID', member.id);
+                if (error) throw error;
+                if (roleNames.includes('Lord')) {
+                    const { error } = await db
+                        .from('member')
+                        .update({Rank: 'Lord'})
+                        .eq('UserID', member.id);
+                    if (error) throw error;
+                } else if (roleNames.includes('Captain')) {
+                    const { error } = await db
+                        .from('member')
+                        .update({Rank: 'Captain'})
+                        .eq('UserID', member.id);
+                    if (error) throw error;
+                } else {
+                    const { error } = await db
+                        .from('member')
+                        .update({Rank: 'Knight'})
+                        .eq('UserID', member.id);
+                    if (error) throw error;
+                }
+            } else if (roleNames.includes('Squire')) {
+                const { error } = await db
+                    .from('member')
+                    .update({EventsAttended: 7, Rank: 'Squire'})
+                    .eq('UserID', member.id);
+                if (error) throw error;
+            } else if (roleNames.includes('Militia')) {
+                const { error } = await db
+                    .from('member')
+                    .update({EventsAttended: 3, Rank: 'Militia'})
+                    .eq('UserID', member.id);
+                if (error) throw error;
+            } else if (roleNames.includes('Recruit')) {
+                const { error } = await db
+                    .from('member')
+                    .update({EventsAttended: 1, Rank: 'Recruit'})
+                    .eq('UserID', member.id);
+                if (error) throw error;
+            }
         //same thing, but for divs
-        if (roleNames.includes('Grand Army')) {
-            const { error } = await db
-                .from('member')
-                .update({Div: 'GrandArmy'})
-                .eq('UserID', member.id);
-            if (error) throw error;
-        } else if (roleNames.includes('MIA')) {
-            const { error } = await db
-                .from('member')
-                .update({Div: 'MIA'})
-                .eq('UserID', member.id);
-            if (error) throw error;
-        }
+            if (roleNames.includes('Grand Army')) {
+                const { error } = await db
+                    .from('member')
+                    .update({Div: 'GrandArmy'})
+                    .eq('UserID', member.id);
+                if (error) throw error;
+            } else if (roleNames.includes('MIA')) {
+                const { error } = await db
+                    .from('member')
+                    .update({Div: 'MIA'})
+                    .eq('UserID', member.id);
+                if (error) throw error;
+            }
+        }   
         console.log(member.id);
         console.log('✅ PullInfo.js functioned');
     } catch (err) {
