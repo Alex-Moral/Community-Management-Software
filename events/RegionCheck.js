@@ -7,6 +7,10 @@ console.log(`${path.basename(__filename)} Loaded!`);
 module.exports = {
     name: Events.GuildMemberUpdate,
     async execute(oldMember, newMember) {
+        const oldRoles = oldMember.roles.cache;
+        const newRoles = newMember.roles.cache;
+        const rolesChanged = oldRoles.size !== newRoles.size || [...oldRoles.keys()].some(role => !newRoles.has(role));
+        if (!rolesChanged) return;
         if (newMember.user.bot) return;
         if (newMember.roles.cache.has(1196238663009452143)) return; //ally
         if (newMember.roles.cache.has(1252412464134361199)) return; //visitor

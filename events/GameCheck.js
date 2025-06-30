@@ -7,6 +7,10 @@ console.log(`${path.basename(__filename)} Loaded!`);
 module.exports = {
     name: Events.GuildMemberUpdate,
     async execute(oldMember, newMember) {
+        const oldRoles = oldMember.roles.cache;
+        const newRoles = newMember.roles.cache;
+        const rolesChanged = oldRoles.size !== newRoles.size || [...oldRoles.keys()].some(role => !newRoles.has(role));
+        if (!rolesChanged) return;
         if (newMember.user.bot) return;
         if (newMember.roles.cache.has(1196238663009452143)) return; //ally
         if (newMember.roles.cache.has(1252412464134361199)) return; //visitor
@@ -21,8 +25,7 @@ module.exports = {
             ['WildWest', '1266097154087452743']
         ]);
 
-        
-        for(const [gameName, roleId] of Object.entries(games)) {
+        for(const [gameName, roleId] of games) {
             const HadRole = oldMember.roles.cache.has(roleId);
             const HasRole = newMember.roles.cache.has(roleId);
             if(!HadRole && HasRole) {
