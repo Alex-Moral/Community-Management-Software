@@ -28,11 +28,11 @@ module.exports = {
     async execute(interaction) {
         const member = interaction.options.getUser('member');
         const memberid = member.id;
-        const rank = interaction.options.getString('rank');
+        const Rank = interaction.options.getString('rank');
         
         const { error } = await db
             .from('member')
-            .update({'Rank': rank})
+            .update({'Rank': Rank})
             .eq('UserID', memberid);
 
         if (error) {
