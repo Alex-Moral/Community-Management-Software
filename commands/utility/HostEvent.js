@@ -58,9 +58,8 @@ module.exports = {
         const Image = interaction.options.getAttachment('image');
         const ImageURL = interaction.options.getString('image-url');
         const userMentionRegex = /<@!?(\d+)>/g;
-        let People = [Host];
+        let People = new Set([Host]);
         let match;
-        console.log(People);
 
         //initilized with the title & host
         let EventMessage = `${Title}\nHost: <@${Host}>\n`;
@@ -69,7 +68,7 @@ module.exports = {
             EventMessage += `Co-Hosts: `;
             while ((match = userMentionRegex.exec(CoHost)) !== null) {
                 const userId = match[1];
-                People.push(userId);
+                People.add(userId);
                 EventMessage += `<@${userId}> `;
             }
             EventMessage += `\n`;
@@ -80,7 +79,7 @@ module.exports = {
         userMentionRegex.lastIndex = 0;
         while ((match = userMentionRegex.exec(Attendees)) !== null) {
             const userId = match[1];
-            People.push(userId);
+            People.add(userId);
             EventMessage += `<@${userId}> `;
         }
         EventMessage += `\n`;
