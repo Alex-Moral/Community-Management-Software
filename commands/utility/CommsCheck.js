@@ -33,7 +33,7 @@ module.exports = {
                     { name: 'grand-army', value: 'GrandArmy' }
                 )),
 
-	async execute(interaction) {
+	async execute(interaction, member) {
         console.log(interaction.options.getString('div'));
 		const number = interaction.options.getInteger('number');
         const game = interaction.options.getString('game');
@@ -50,7 +50,7 @@ module.exports = {
             await interaction.reply(`Input must be > 0`);
             return;
         }
-        
+
         if (div && game) {
             const { data, error } = await db
                 .from('member')
@@ -59,6 +59,8 @@ module.exports = {
                 .eq(game, true)
                 .lte('LastAttendanceDate', threshold)
                 .lte('LastContactDate', threshold)
+                .neq('Div', 'Retired')
+                .neq('Div', 'MIA')
                 .order('LastContactDate', {ascending: true})
                 .limit(number);
             if(error) {
@@ -75,14 +77,15 @@ module.exports = {
                 .eq('Div', div)
                 .lte('LastAttendanceDate', threshold)
                 .lte('LastContactDate', threshold)
+                .neq('Div', 'Retired')
+                .neq('Div', 'MIA')
                 .order('LastContactDate', {ascending: true})
                 .limit(number);
             console.log(div);
             if(error) {
                 console.error(`Error fetching member from db`);
                 return;
-            }
-            Message = FormatMessage(Message, data);
+            }                Message = FormatMessage(Message, data);
             await interaction.reply(`${Message}`);
         } 
         else if (game) {
@@ -92,6 +95,8 @@ module.exports = {
                 .eq(game, true)
                 .lte('LastAttendanceDate', threshold)
                 .lte('LastContactDate', threshold)
+                .neq('Div', 'Retired')
+                .neq('Div', 'MIA')
                 .order('LastContactDate', {ascending: true})
                 .limit(number);
             if(error) {
@@ -107,6 +112,8 @@ module.exports = {
                 .select('UserID')
                 .lte('LastAttendanceDate', threshold)
                 .lte('LastContactDate', threshold)
+                .neq('Div', 'Retired')
+                .neq('Div', 'MIA')
                 .order('LastContactDate', {ascending: true})
                 .limit(number);
             if(error) {
