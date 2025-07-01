@@ -1,4 +1,5 @@
 const { SlashCommandBuilder } = require('discord.js');
+const Motif = require('../../utils/commands/CommandVariables.js')
 const { db } = require('../../data/db.js');
 const path = require('path');
 
@@ -33,15 +34,10 @@ module.exports = {
                     { name: 'grand-army', value: 'GrandArmy' }
                 )),
 
-	async execute(interaction, member) {
-        console.log(interaction.options.getString('div'));
+	async execute(interaction) {
 		const number = interaction.options.getInteger('number');
         const game = interaction.options.getString('game');
         const div = interaction.options.getString('div');
-        console.log(div);
-        const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000;
-        const threshold = new Date(Date.now() - THIRTY_DAYS)
-            .toISOString().split('T')[0];
         let Message = `DM: `;
 
         
@@ -57,8 +53,8 @@ module.exports = {
                 .select('UserID')
                 .eq('Div', div)
                 .eq(game, true)
-                .lte('LastAttendanceDate', threshold)
-                .lte('LastContactDate', threshold)
+                .lte('LastAttendanceDate', Motif.Threshold)
+                .lte('LastContactDate', Motif.Threshold)
                 .neq('Div', 'Retired')
                 .neq('Div', 'MIA')
                 .order('LastContactDate', {ascending: true})
@@ -67,7 +63,7 @@ module.exports = {
                 console.error(`Error fetching member from db`);
                 return;
             }
-            Message = FormatMessage(Message, data);
+            Message += FormatMessage(data);
             await interaction.reply(`${Message}`);
         } 
         else if (div) {
@@ -75,8 +71,8 @@ module.exports = {
                 .from('member')
                 .select('UserID')
                 .eq('Div', div)
-                .lte('LastAttendanceDate', threshold)
-                .lte('LastContactDate', threshold)
+                .lte('LastAttendanceDate', Motif.Threshold)
+                .lte('LastContactDate', Motif.Threshold)
                 .neq('Div', 'Retired')
                 .neq('Div', 'MIA')
                 .order('LastContactDate', {ascending: true})
@@ -85,7 +81,8 @@ module.exports = {
             if(error) {
                 console.error(`Error fetching member from db`);
                 return;
-            }                Message = FormatMessage(Message, data);
+            }
+            Message += FormatMessage(data);
             await interaction.reply(`${Message}`);
         } 
         else if (game) {
@@ -93,8 +90,8 @@ module.exports = {
                 .from('member')
                 .select('UserID')
                 .eq(game, true)
-                .lte('LastAttendanceDate', threshold)
-                .lte('LastContactDate', threshold)
+                .lte('LastAttendanceDate', Motif.Threshold)
+                .lte('LastContactDate', Motif.Threshold)
                 .neq('Div', 'Retired')
                 .neq('Div', 'MIA')
                 .order('LastContactDate', {ascending: true})
@@ -103,15 +100,15 @@ module.exports = {
                 console.error(`Error fetching member from db`);
                 return;
             }
-            Message = FormatMessage(Message, data);
+            Message += FormatMessage(data);
             await interaction.reply(`${Message}`);
         }
         else {
             const { data, error } = await db
                 .from('member')
                 .select('UserID')
-                .lte('LastAttendanceDate', threshold)
-                .lte('LastContactDate', threshold)
+                .lte('LastAttendanceDate', Motif.Threshold)
+                .lte('LastContactDate', Motif.Threshold)
                 .neq('Div', 'Retired')
                 .neq('Div', 'MIA')
                 .order('LastContactDate', {ascending: true})
@@ -120,26 +117,27 @@ module.exports = {
                 console.error(`Error fetching member from db`);
                 return;
             }
-            Message = FormatMessage(Message, data);
+            Message += FormatMessage(data);
             await interaction.reply(`${Message}`);
         }
     }
 }
 
-function FormatMessage(Message, data) {
+function FormatMessage(data) {
+    let members = '';
     for(const member of data) {
         const memberID = member?.UserID;
         if (memberID) {
-            Message += `<@${memberID}> `;
-            console.log(`${memberID} added to the message!`)
+            members += `<@${memberID}> `;
+            console.log(`${memberID} added to the message!`);
         }
         else {
-            console.warn(`Member ID missing`, member)
+            console.warn(`Member ID missing`, member);
             continue;
         }
         console.log(`Random member ${memberID} fetched`);
     }
-    return Message;
+    return members;
 }
 
         // for (let d = 0; d < number; d++) {
