@@ -102,10 +102,10 @@ module.exports = {
 
         //supabase stuff needs A LOT of error handling
         try {
+            //await interaction.deferReply();
             const Recruit = interaction.guild.roles.cache.get('1123032428462747763');
             const Militia = interaction.guild.roles.cache.get('1123031407728537701');
             const Squire = interaction.guild.roles.cache.get('1205337225030541384');
-            //await interaction.deferReply();
             let Promotions = ``;
             let PromotedPeople = 0;
 
