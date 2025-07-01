@@ -1,5 +1,7 @@
 const { Events } = require('discord.js');
 const { db } = require('../data/db');
+const Vars = require('../utils/events/MemberChecks');
+const OldNew = require('../utils/events/OldNewMemberChecks');
 const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
@@ -7,18 +9,15 @@ console.log(`${path.basename(__filename)} Loaded!`);
 module.exports = {
     name: Events.GuildMemberUpdate,
     async execute(oldMember, newMember) {
-        const oldRoles = oldMember.roles.cache;
-        const newRoles = newMember.roles.cache;
-        const rolesChanged = oldRoles.size !== newRoles.size || [...oldRoles.keys()].some(role => !newRoles.has(role));
-        if (!rolesChanged) return;
-        if (newMember.user.bot) return;
-        if (newMember.roles.cache.has(1196238663009452143)) return; //ally
-        if (newMember.roles.cache.has(1252412464134361199)) return; //visitor
-        if (newMember.roles.cache.has(1123035907193307316)) return; //Foreign Diplomat
-        if (newMember.roles.cache.has(1123037220643815424)) return; //Foreigner
+        const check = Vars(newMember);
+        const OldNewCheck = OldNew(oldMember, newMember);
+        if (!OldNewCheck.rolesChanged) return;
+        if (check.IsBot) return;
+        if (check.HasAlly) return;
+        if (check.HasVisitor) return;
+        if (check.HasDiplomat) return;
+        if (check.HasForeigner) return;
 
-        const MemberID = newMember.user.id;
-        const MemberName = newMember.user.username;
         const Divs = new Map([
             ['GrandArmy', '1275982807801532416'],
             ['MIA', '1387167749989466112']
@@ -32,13 +31,13 @@ module.exports = {
                     const { error } = await db
                     .from('member')
                     .update({ 'Div': DivName })
-                    .eq('UserID', MemberID);
+                    .eq('UserID', check.MemberID);
 
                     if(error) throw error;
-                    console.log(`${MemberName} now has ${DivName} role`);
+                    console.log(`${check.MemberName} now has ${DivName} role`);
                 }
                 catch (err) {
-                    console.error(`${DivName} was not added to ${MemberName}`, err);
+                    console.error(`${DivName} was not added to ${check.MemberName}`, err);
                 }
                 break;
             }
@@ -47,13 +46,13 @@ module.exports = {
                     const { error } = await db
                     .from('member')
                     .update({ 'Div': null })
-                    .eq('UserID', MemberID);
+                    .eq('UserID', check.MemberID);
 
                     if(error) throw error;
-                    console.log(`${DivName} has been removed from ${MemberName}`);
+                    console.log(`${DivName} has been removed from ${check.MemberName}`);
                 }
                 catch (err) {
-                    console.error(`${DivName} was not removed from ${MemberName}:`, err);
+                    console.error(`${DivName} was not removed from ${check.MemberName}:`, err);
                 }
                 break;
             }

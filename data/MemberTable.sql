@@ -8,7 +8,7 @@ CREATE TABLE member (
     Region VARCHAR(4),
     EventsAttended INTEGER(4),
     LastAttendanceDate DATE,
-    LastContantDate DATE,
+    LastContactDate DATE,
     LastContantPerson INTEGER(18),
     Comments VARCHAR(200)
 );
