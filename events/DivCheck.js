@@ -20,7 +20,8 @@ module.exports = {
 
         const Divs = new Map([
             ['GrandArmy', '1275982807801532416'],
-            ['MIA', '1387167749989466112']
+            ['MIA', '1387167749989466112'],
+            ['Retired', '1389701442746585108']
         ]);
 
         for(const [DivName, DivID] of Divs)  {
