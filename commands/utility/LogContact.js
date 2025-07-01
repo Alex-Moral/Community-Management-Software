@@ -1,5 +1,6 @@
 const { SlashCommandBuilder } = require('discord.js');
 const { db } = require('../../data/db.js');
+const Motif = require('../../utils/commands/CommandVariables.js');
 const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
@@ -16,11 +17,13 @@ module.exports = {
 	async execute(interaction) {
 		const MemberID = interaction.options.getUser('member').id;
 		const User = interaction.user.id;
-		const Today = new Date().toISOString().slice(0, 10);
 
 		const { error } =  await db
 			.from('member')
-			.update({LastContactDate: Today, LastContactPerson: User})
+			.update({
+				LastContactDate: Motif.Today, 
+				LastContactPerson: User
+			})
 			.eq('UserID', MemberID);
   		
 		if (error) {

@@ -1,5 +1,6 @@
 const { SlashCommandBuilder } = require('discord.js');
 const { db } = require('../../data/db.js');
+const Motif = require('../../utils/commands/CommandVariables.js');
 const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
@@ -102,76 +103,78 @@ module.exports = {
 
         //supabase stuff needs A LOT of error handling
         try {
+            const Recruit = interaction.guild.roles.cache.get('1123032428462747763');
+            const Militia = interaction.guild.roles.cache.get('1123031407728537701');
+            const Squire = interaction.guild.roles.cache.get('1205337225030541384');
             //await interaction.deferReply();
-            const Today = new Date().toISOString().slice(0, 10);
             let Promotions = ``;
             let PromotedPeople = 0;
 
             for (const user of People) {
-                const { data: memberData, error: fetchError } = await db
+                const member = await interaction.guild.members.fetch(user);
+                const { data, error } = await db
                     .from('member')
                     .select('EventsAttended')
                     .eq('UserID', user)
                     .single();
                 console.log(user);
-                if (fetchError) {
-                    console.error('Error fetching member:', fetchError);
+                if (error) {
+                    console.error('Error fetching member:', error);
                     continue;
                 }
 
-                if(memberData.EventsAttended + 1 == 7) {
+                if(data.EventsAttended + 1 == 7) {
                     const { error } = await db
-                    .from('member')
-                    .update('Rank', 'Squire')
-                    .eq('UserID', user)
+                        .from('member')
+                        .update({'Rank': 'Squire'})
+                        .eq('UserID', user)
 
                     if(error) throw new Error();
 
                     Promotions += `<@${user}> `;
                     PromotedPeople++;
 
-                    await user.roles.remove(interaction.guild.roles.cache.get('1123031407728537701')); //Militia
-                    await user.roles.add(interaction.guild.roles.cache.get('1205337225030541384')); //Squire
+                    await member.roles.remove(Militia);
+                    await member.roles.add(Squire);
                 }
-                else if(memberData.EventsAttended + 1 == 3) {
+                else if(data.EventsAttended + 1 == 3) {
                     const { error } = await db
-                    .from('member')
-                    .update('Rank', 'Militia')
-                    .eq('UserID', user)
+                        .from('member')
+                        .update({'Rank': 'Militia'})
+                        .eq('UserID', user)
 
                     if(error) throw new Error();
 
                     Promotions += `<@${user}> `;
                     PromotedPeople++;
 
-                    await user.roles.remove(interaction.guild.roles.cache.get('1123032428462747763')); //Recruit
-                    await user.roles.add(interaction.guild.roles.cache.get('1123031407728537701')); //Militia
+                    await member.roles.remove(Recruit);
+                    await member.roles.add(Militia);
                 }
-                else if(memberData.EventsAttended + 1 == 1) {
+                else if(data.EventsAttended + 1 == 1) {
                     const { error } = await db
-                    .from('member')
-                    .update('Rank', 'Recruit')
-                    .eq('UserID', user)
+                        .from('member')
+                        .update({'Rank': 'Recruit'})
+                        .eq('UserID', user)
 
                     if(error) throw new Error();
 
                     Promotions += `<@${user}> `;
                     PromotedPeople++;
 
-                    // await user.roles.remove(interaction.guild.roles.cache.get(''));
-                    await user.roles.add(interaction.guild.roles.cache.get('1123032428462747763')); //Recruit
+                    await member.roles.add(Recruit);
                 }
 
-                const { data, error: updateError } = await db
+                const { error: updateError } = await db
                     .from('member')
                     .update({
-                        EventsAttended: (memberData?.EventsAttended || 0) + 1,
-                        LastAttendanceDate: Today
+                        EventsAttended: (data?.EventsAttended || 0) + 1,
+                        LastAttendanceDate: Motif.Today
                     })
                     .eq('UserID', user);
 
                 if (updateError) console.error('Error updating member:', updateError);
-                else console.log('member updated successfully:', data);
+                else console.log(`member updated successfully: ${data.UserID}`);
             }
             console.log('Event hosted successfully!');
 

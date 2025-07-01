@@ -2,6 +2,7 @@ const { Events } = require('discord.js');
 const { db } = require('../data/db');
 const Vars = require('../utils/events/MemberChecks');
 const OldNew = require('../utils/events/OldNewMemberChecks');
+const Motif = require('../utils/commands/CommandVariables');
 const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
@@ -23,9 +24,6 @@ module.exports = {
         if (check.HasVisitor) return;
         if (check.HasDiplomat) return;
         if (check.HasForeigner) return;
-
-        const ThirtyDays = 30 * 24 * 60 * 60 * 1000;
-        const ThirtyDaysAgo = new Date(Date.now() - ThirtyDays).toISOString().slice(0, 10);
         
         if(!HadRole && HasRole) {
             try {
@@ -33,8 +31,8 @@ module.exports = {
                 .from('member')
                 .upsert({
                     'UserID': check.MemberID,
-                    'LastAttendanceDate': ThirtyDaysAgo,
-                    'LastContactDate': ThirtyDaysAgo
+                    'LastAttendanceDate': Motif.ThirtyDaysAgo,
+                    'LastContactDate': Motif.ThirtyDaysAgo
                 });
 
                 if(error) throw error;
