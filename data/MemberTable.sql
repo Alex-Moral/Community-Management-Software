@@ -1,6 +1,6 @@
 CREATE TABLE member (
     UserID VARCHAR(18),
-    Div VARCHAR(100),
+    Div VARCHAR(100) DEFAULT '',
     Rank VARCHAR(100),
     WildWest BOOLEAN DEFAULT FALSE,
     ArcaneOdyssey BOOLEAN DEFAULT FALSE,
@@ -9,6 +9,6 @@ CREATE TABLE member (
     EventsAttended INTEGER(4),
     LastAttendanceDate DATE,
     LastContactDate DATE,
-    LastContantPerson INTEGER(18),
+    LastContantPerson VARCHAR(18) DEFAULT 'No one',
     Comments VARCHAR(200)
 );

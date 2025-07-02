@@ -15,8 +15,6 @@ module.exports = {
         ),
     async execute(interaction) {
         const member = interaction.options.getUser('member');
-        const client = interaction.client;
-        let realMessage = `pullInfo didn't work :(`;
 
         try {
             const { data, error } = await db
@@ -24,6 +22,7 @@ module.exports = {
                 .select('*')
                 .eq('UserID', member.id)
                 .single();
+            
             if (!data) {
                 await interaction.reply(`No info found for ${member.username}.`);
                 console.error('No data on user requested.');
@@ -31,35 +30,26 @@ module.exports = {
             }
             if (error) throw error;
 
-            const userInfo = data;
-            let lastContact = 'No one';
-            if (userInfo.LastContactPerson) lastContact = await client.users.fetch(userInfo.LastContactPerson);
+            const memberName = await interaction.client.users.fetch(member.id);
+            let message = `User: ${memberName}\n`;
+            message +=    `Division: ${data.Div || 'None'}\n`;
+            message +=    `Rank: ${data.Rank || 'None'}\n`;
+            message +=    `Plays Wild West: ${data.WildWest || 'false'}\n`;
+            message +=    `Plays Arcane Odyssey: ${data.ArcaneOdyssey || 'false'}\n`;
+            message +=    `Plays Deepwoken: ${data.Deepwoken || 'false'}\n`;
+            message +=    `Region: ${data.Region || 'N/A'}\n`;
+            message +=    `Events Attended: ${data.EventsAttended}\n`;
+            message +=    `Last Attendance Date: ${data.LastAttendanceDate || 'N/A'}\n`;
+            message +=    `Last Contact Date: ${data.LastContactDate || 'N/A'}\n`;
+            message +=    `Last Contact Person: ${data.LastContactPerson || 'No one'}\n`;
+            message +=    `Comment: ${data.Comments || ''}`;
 
-            const memberName = await client.users.fetch(member.id);
-            let message =   `User: ${memberName}\n`;
-            message +=      `Division: ${userInfo.Div || 'None'}\n`;
-            message +=      `Rank: ${userInfo.Rank || 'No'}\n`;
-            message +=      `Plays Wild West: ${userInfo.WildWest || 'No'}\n`;
-            message +=      `Plays Arcane Odyssey: ${userInfo.ArcaneOdyssey || 'No'}\n`;
-            message +=      `Plays Deepwoken: ${userInfo.Deepwoken || 'No'}\n`;
-            message +=      `Region: ${userInfo.Region || 'N/A'}\n`;
-            message +=      `Events Attended: ${userInfo.EventsAttended}\n`;
-            message +=      `Last Attendance Date: ${userInfo.LastAttendanceDate || 'N/A'}\n`;
-            message +=      `Last Contact Date: ${userInfo.LastContactDate || 'N/A'}\n`;
-            message +=      `Last Contact Person: ${lastContact}\n`;
-            message +=      `Comment: ${userInfo.Comments || ''}`;
-
-            realMessage = message;
-            console.log('✅ PullInfo.js functioned')
-        } 
+            console.log('✅ PullInfo.js functioned');
+            interaction.reply(`${message}`);
+        }
         catch (err) {
             console.error('❌ PullInfo.js malfunctioned', err);
         }
-        interaction.reply(`${realMessage}`);
         console.log('PullInfo.js executed');
     },
 };
-
-// async function pullInfo(member, interaction) {
-    
-// }
