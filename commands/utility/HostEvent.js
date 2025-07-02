@@ -57,41 +57,23 @@ module.exports = {
         const Notes = interaction.options.getString('notes');
         const Image = interaction.options.getAttachment('image');
         const ImageURL = interaction.options.getString('image-url');
-        const userMentionRegex = /<@!?(\d+)>/g;
         let People = new Set([Host]);
-        let match;
 
         //initilized with the title & host
         let EventMessage = `${Title}\nHost: <@${Host}>\n`;
 
         if (CoHost) {
             EventMessage += `Co-Hosts: `;
-            while ((match = userMentionRegex.exec(CoHost)) !== null) {
-                const userId = match[1];
-                People.add(userId);
-                EventMessage += `<@${userId}> `;
-            }
-            EventMessage += `\n`;
+            EventMessage = CountPeople(CoHost, EventMessage, People)
         }
 
         //attendees
         EventMessage += 'Attendees: ';
-        userMentionRegex.lastIndex = 0;
-        while ((match = userMentionRegex.exec(Attendees)) !== null) {
-            const userId = match[1];
-            People.add(userId);
-            EventMessage += `<@${userId}> `;
-        }
-        EventMessage += `\n`;
+        EventMessage = CountPeople(Attendees, EventMessage, People)
 
         if (Visitors) {
             EventMessage += `Visitors: `;
-            userMentionRegex.lastIndex = 0;
-            while ((match = userMentionRegex.exec(Visitors)) !== null) {
-                const userId = match[1];
-                EventMessage += `<@${userId}> `;
-            }
-            EventMessage += `\n`;
+            EventMessage = CountPeople(Visitors, EventMessage, People)
         }
 
         if (Notes) EventMessage += `${Notes}\n`;
@@ -103,9 +85,6 @@ module.exports = {
         //supabase stuff needs A LOT of error handling
         try {
             //await interaction.deferReply();
-            const Recruit = interaction.guild.roles.cache.get('1123032428462747763');
-            const Militia = interaction.guild.roles.cache.get('1123031407728537701');
-            const Squire = interaction.guild.roles.cache.get('1205337225030541384');
             let Promotions = ``;
             let PromotedPeople = 0;
 
@@ -123,45 +102,16 @@ module.exports = {
                 }
 
                 if(data.EventsAttended + 1 == 7) {
-                    const { error } = await db
-                        .from('member')
-                        .update({'Rank': 'Squire'})
-                        .eq('UserID', user)
-
-                    if(error) throw new Error();
-
-                    Promotions += `<@${user}> `;
+                    Promotions += await handlePromotion(interaction, user, member, data.EventsAttended + 1);
                     PromotedPeople++;
-
-                    await member.roles.remove(Militia);
-                    await member.roles.add(Squire);
                 }
                 else if(data.EventsAttended + 1 == 3) {
-                    const { error } = await db
-                        .from('member')
-                        .update({'Rank': 'Militia'})
-                        .eq('UserID', user)
-
-                    if(error) throw new Error();
-
-                    Promotions += `<@${user}> `;
+                    Promotions += await handlePromotion(interaction, user, member, data.EventsAttended + 1);
                     PromotedPeople++;
-
-                    await member.roles.remove(Recruit);
-                    await member.roles.add(Militia);
                 }
                 else if(data.EventsAttended + 1 == 1) {
-                    const { error } = await db
-                        .from('member')
-                        .update({'Rank': 'Recruit'})
-                        .eq('UserID', user)
-
-                    if(error) throw new Error();
-
-                    Promotions += `<@${user}> `;
+                    Promotions += await handlePromotion(interaction, user, member, data.EventsAttended + 1);
                     PromotedPeople++;
-
-                    await member.roles.add(Recruit);
                 }
 
                 const { error: updateError } = await db
@@ -175,13 +125,61 @@ module.exports = {
                 if (updateError) console.error('Error updating member:', updateError);
                 else console.log(`member updated successfully: ${data.UserID}`);
             }
-            console.log('Event hosted successfully!');
 
             if(PromotedPeople > 1) await interaction.followUp(`${Promotions}have all been promoted! Congrats!`);
             else if (PromotedPeople == 1) await interaction.followUp(`${Promotions}has been promoted! Congrats!`);
+
+            console.log('Event hosted successfully!');
         } 
         catch (err) {
             console.error('Error in host command:', err);
         }
     }
 };
+
+
+//people: user inputted group from the / command
+//msg: message you want to add to your existing message
+//set: set used to track amount of attendees
+//return val: message added
+function CountPeople(people, msg, set) {
+    const userMentionRegex = /<@!?(\d+)>/g;
+    let match;
+    while ((match = userMentionRegex.exec(people)) !== null) {
+        const userId = match[1];
+        set.add(userId);
+        msg += `<@${userId}> `;
+    }
+    msg += `\n`;
+    return msg;
+}
+
+//userId: id of the user being promoted
+//member: username of the user being promoted
+//eventsAttended: number of events the user attended
+//return val: adds @userid to the message
+async function handlePromotion(interaction, userId, member, eventsAttended) {
+    const Recruit = interaction.guild.roles.cache.get('1123032428462747763');
+    const Militia = interaction.guild.roles.cache.get('1123031407728537701');
+    const Squire = interaction.guild.roles.cache.get('1205337225030541384');
+
+    const promotionMap = {
+        1: { rank: 'Recruit', add: Recruit, remove: null },
+        3: { rank: 'Militia', add: Militia, remove: Recruit },
+        7: { rank: 'Squire', add: Squire, remove: Militia }
+    };
+    const promotion = promotionMap[eventsAttended];
+    const { rank, add, remove } = promotion;
+
+    const { error } = await db
+        .from('member')
+        .update({ Rank: rank })
+        .eq('UserID', userId);
+
+    if (error) console.error(`Failed to promote ${userId} to ${rank}`, error);
+
+    if (remove) await member.roles.remove(remove);
+    if (add) await member.roles.add(add);
+
+    return `<@${userId}> `;
+}
