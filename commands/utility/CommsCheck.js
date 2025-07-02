@@ -90,8 +90,8 @@ module.exports = {
                 .eq(game, true)
                 .lte('LastAttendanceDate', Motif.Threshold)
                 .lte('LastContactDate', Motif.Threshold)
-                //.neq('Div', 'Retired')
-                //.neq('Div', 'MIA')
+                .neq('Div', 'Retired')
+                .neq('Div', 'MIA')
                 .order('LastContactDate', {ascending: true})
                 .limit(number);
             if(error) {
@@ -107,8 +107,8 @@ module.exports = {
                 .select('UserID')
                 .lte('LastAttendanceDate', Motif.Threshold)
                 .lte('LastContactDate', Motif.Threshold)
-                //.neq('Div', 'Retired')
-                //.neq('Div', 'MIA')
+                .neq('Div', 'Retired')
+                .neq('Div', 'MIA')
                 .order('LastContactDate', {ascending: true})
                 .limit(number);
             if(error) {

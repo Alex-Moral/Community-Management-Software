@@ -17,7 +17,7 @@ module.exports = {
         const member = interaction.options.getUser('member');
         const client = interaction.client;
         let realMessage = `pullInfo didn't work :(`;
-
+          
         try {
             const { data, error } = await db
                 .from('member')
