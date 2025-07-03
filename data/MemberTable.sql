@@ -1,7 +1,7 @@
 CREATE TABLE member (
     UserID VARCHAR(18),
-    Div VARCHAR(100) DEFAULT '',
-    Rank VARCHAR(100),
+    Div VARCHAR(100) DEFAULT 'None',
+    Rank VARCHAR(100) DEFAULT 'None',
     WildWest BOOLEAN DEFAULT FALSE,
     ArcaneOdyssey BOOLEAN DEFAULT FALSE,
     Deepwoken BOOLEAN DEFAULT FALSE,
