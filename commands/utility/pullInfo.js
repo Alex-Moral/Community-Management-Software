@@ -15,8 +15,7 @@ module.exports = {
         ),
     async execute(interaction) {
         const member = interaction.options.getUser('member');
-
-        const client = interaction.client;
+        let ContactPerson = ``;
           
         try {
             const { data, error } = await db
@@ -31,6 +30,7 @@ module.exports = {
                 return;
             }
             if (error) throw error;
+            if(data.LastContactPerson) ContactPerson = `<@${data.LastContactPerson}>`;
 
             const memberName = await interaction.client.users.fetch(member.id);
             let message = `User: ${memberName}\n`;
@@ -43,7 +43,7 @@ module.exports = {
             message +=    `Events Attended: ${data.EventsAttended}\n`;
             message +=    `Last Attendance Date: ${data.LastAttendanceDate || 'N/A'}\n`;
             message +=    `Last Contact Date: ${data.LastContactDate || 'N/A'}\n`;
-            message +=    `Last Contact Person: ${data.LastContactPerson || 'No one'}\n`;
+            message +=    `Last Contact Person: ${ContactPerson || 'No one'}\n`;
             message +=    `Comment: ${data.Comments || ''}`;
 
             console.log('✅ PullInfo.js functioned');
