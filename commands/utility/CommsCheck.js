@@ -121,6 +121,8 @@ module.exports = {
     }
 }
 
+//data: group of people that you want to add to the output message
+//return val: all people from data processed into a string for the user to see
 function FormatMessage(data) {
     let members = '';
     for(const member of data) {
