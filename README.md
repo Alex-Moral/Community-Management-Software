@@ -5,31 +5,30 @@ A utility Discord bot designed to help CCC lords manage user information, automa
 ### Automatic Member Tracking
 Creates and maintains a database of users triggered by
 - Joining the server
+  - Members are added to the database when then get the Cross Calvary Role
 - Role Changes
+  - Includes game roles, division roles, and region roles
 - leaving the server
+  - Members are deleted from the database once they leave
 
 ### CommsCheck
-- the user gets prompted with optional division and game filters
+A command used to figure out who to DM that hasnt been active.
+
 - Returns X random users who:
   - Have no attendance or contact in over a month
   - Have the Cross Cavalry role
-  - Do not have the MIA role
+  - Do not have the MIA role & Retired role
+- the user gets prompted with optional division and game filters
 - The user then has to run the log-user command to update the last time they were contacted
 
 ### HostEvent
-Command used to create and log who hosted and attended an event. Updates the respective dates and logs total events for each user. If a user meets the requirments for rank up, it also ranks members up and updates their database collumn and discord role.
+Command used to create and log who hosted and attended an event. Updates the respective dates and logs total events for each user. If a user meets the requirments for rank up, it updates their database collumn to the next rank, updates their discord role to the next rank, and lets the host know who has been promoted.
 
 ### LogContact
 Updates the last contact of a user to the current date and logs who contacted them.
 
-### LogComment
-Allows the user to add a comment to a member in the database.
-
-### UpdateRank
-Updates the rank of a member to what the user chose
-
-### UpdateEvents
-Updates the amount of events attended based on what the user chose
+### Manual Overide
+Added several commands to manually update user information in the database including comments, events attended, rank and deletion from the database.
 
 ### PullUserInfo
 Shows all information in the database about a certain user.
