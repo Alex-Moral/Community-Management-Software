@@ -59,7 +59,6 @@ module.exports = {
         const ImageURL = interaction.options.getString('image-url');
         let People = new Set([Host]);
 
-        //initilized with the title & host
         let EventMessage = `${Title}\nHost: <@${Host}>\n`;
 
         if (CoHost) {
@@ -84,7 +83,6 @@ module.exports = {
 
         //supabase stuff needs A LOT of error handling
         try {
-            //await interaction.deferReply();
             let Promotions = ``;
             let PromotedPeople = 0;
 
