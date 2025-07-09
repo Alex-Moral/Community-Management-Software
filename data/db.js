@@ -1,21 +1,4 @@
-/*const { Client } = require('pg');
-
-const db = new Client({
-  user: 'postgres',
-  host: 'localhost',
-  database: 'postgres',
-  password: 'Paper Sailboat16',
-  port: 5432,
-});
-
-db.connect().then(() => console.log('connected'));
-
-module.exports = db;*/
-
-//import { createClient } from '@supabase/supabase-js';
 const { createClient } = require('@supabase/supabase-js');
-
-// Replace with your Supabase project URL and API key
 const { supabaseUrl } = require('../config.json');
 const { supabaseKey } = require('../config.json');
 const db = createClient(supabaseUrl, supabaseKey);

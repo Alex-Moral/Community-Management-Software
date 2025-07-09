@@ -38,23 +38,3 @@ module.exports = {
         console.log('LogComment.js executed');
     },
 };
-
-// async function logComment(member,comment,interaction) {
-//     try {
-//     	/*
-//             `UPDATE public.member 
-//             SET "Comments" = $1 
-//             WHERE "UserID" = $2`,
-//             [comment, member.id]);
-//             */
-		
-
-//          {
-//             throw error;
-//         }
-//         //await interaction.editReply(`You commented <@${member.id}> as “${comment}”`);
-        
-//   	} catch (err) {
-    	
-//   	}
-// }
