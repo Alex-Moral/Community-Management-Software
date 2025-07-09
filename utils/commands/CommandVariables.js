@@ -1,4 +1,4 @@
-const ThirtyDays = 30 * 24 * 60 * 60 * 1000; //Thirty Days ago in miliseconds
+const ThirtyDays = 30 * 24 * 60 * 60 * 1000; //Thirty One Days ago in miliseconds
 
 const Vars = {
     Today: new Date().toISOString().slice(0, 10),
