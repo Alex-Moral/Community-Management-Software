@@ -64,16 +64,16 @@ module.exports = {
 
         if (CoHost) {
             EventMessage += `Co-Hosts: `;
-            EventMessage = CountPeople(CoHost, EventMessage, People)
+            EventMessage = CountPeople(CoHost, EventMessage, People);
         }
 
         //attendees
         EventMessage += 'Attendees: ';
-        EventMessage = CountPeople(Attendees, EventMessage, People)
+        EventMessage = CountPeople(Attendees, EventMessage, People);
 
         if (Visitors) {
             EventMessage += `Visitors: `;
-            EventMessage = CountPeople(Visitors, EventMessage, People)
+            EventMessage = CountPeople(Visitors, EventMessage);
         }
 
         if (Notes) EventMessage += `${Notes}\n`;
@@ -123,11 +123,11 @@ module.exports = {
                     .eq('UserID', user);
 
                 if (updateError) console.error('Error updating member:', updateError);
-                else console.log(`member updated successfully: ${data.UserID}`);
+                else console.log(`${member.displayName} updated successfully`);
             }
 
-            if(PromotedPeople > 1) await interaction.followUp(`${Promotions}have all been promoted! Congrats!`);
-            else if (PromotedPeople == 1) await interaction.followUp(`${Promotions}has been promoted! Congrats!`);
+            if(PromotedPeople > 1) await interaction.user.send(`${Promotions}have all been promoted`);
+            else if (PromotedPeople == 1) await interaction.user.send(`${Promotions}has been promoted`);
 
             console.log('Event hosted successfully!');
         } 
@@ -147,7 +147,7 @@ function CountPeople(people, msg, set) {
     let match;
     while ((match = userMentionRegex.exec(people)) !== null) {
         const userId = match[1];
-        set.add(userId);
+        if(set) set.add(userId);
         msg += `<@${userId}> `;
     }
     msg += `\n`;
@@ -159,12 +159,13 @@ function CountPeople(people, msg, set) {
 //eventsAttended: number of events the user attended
 //return val: adds @userid to the message
 async function handlePromotion(interaction, userId, member, eventsAttended) {
+    const Arrival = interaction.guild.roles.cache.get('1392177116967080116');
     const Recruit = interaction.guild.roles.cache.get('1123032428462747763');
     const Militia = interaction.guild.roles.cache.get('1123031407728537701');
     const Squire = interaction.guild.roles.cache.get('1205337225030541384');
 
     const promotionMap = {
-        1: { rank: 'Recruit', add: Recruit, remove: null },
+        1: { rank: 'Recruit', add: Recruit, remove: Arrival },
         3: { rank: 'Militia', add: Militia, remove: Recruit },
         7: { rank: 'Squire', add: Squire, remove: Militia }
     };
