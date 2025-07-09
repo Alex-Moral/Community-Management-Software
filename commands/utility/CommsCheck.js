@@ -1,5 +1,5 @@
 const { SlashCommandBuilder } = require('discord.js');
-const Motif = require('../../utils/commands/CommandVariables.js')
+const Motif = require('../../utils/commands/CommandVariables.js');
 const { db } = require('../../data/db.js');
 const path = require('path');
 
