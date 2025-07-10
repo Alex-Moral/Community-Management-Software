@@ -48,7 +48,7 @@ module.exports = {
                 try {
                     const { error } = await db
                     .from('member')
-                    .update({ 'Activity': null })
+                    .update({ 'Activity': 'None' })
                     .eq('UserID', check.MemberID);
 
                     if(error) throw error;
