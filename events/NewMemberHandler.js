@@ -31,8 +31,9 @@ module.exports = {
                 .from('member')
                 .upsert({
                     'UserID': check.MemberID,
-                    'LastAttendanceDate': Motif.ThirtyDaysAgo,
-                    'LastContactDate': Motif.ThirtyDaysAgo
+                    'LastAttendanceDate': Motif.Threshold,
+                    'LastContactDate': Motif.Threshold,
+                    'Rank': 'Arrival'
                 });
 
                 if(error) throw error;
