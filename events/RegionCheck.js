@@ -30,7 +30,10 @@ module.exports = {
         for(const [RegionName, RegionID] of Regions)  {
             const HadRole = oldMember.roles.cache.has(RegionID);
             const HasRole = newMember.roles.cache.has(RegionID);
-            if(!HadRole && HasRole) {
+            if(HadRole && HasRole) continue;
+            else if(!HadRole && !HasRole) continue;
+            
+            else if(!HadRole && HasRole) {
                 try {
                     const { error } = await db
                     .from('member')
