@@ -3,18 +3,18 @@
 
 CREATE TABLE public.member (
   UserID text NOT NULL,
+  CONSTRAINT member_pkey PRIMARY KEY (UserID),
   Div character varying DEFAULT 'None'::character varying,
   Rank character varying,
   WildWest boolean,
   ArcaneOdyssey boolean,
   Deepwoken boolean,
+  GameNight boolean,
   Region character varying,
   LastAttendanceDate date,
   LastContactDate date,
   LastContactPerson text,
-  Comments text,
   EventsAttended smallint DEFAULT '0'::smallint,
-  GameNight boolean,
   Activity text,
-  CONSTRAINT member_pkey PRIMARY KEY (UserID)
+  Comments text
 );
