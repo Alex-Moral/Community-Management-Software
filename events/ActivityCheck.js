@@ -19,6 +19,7 @@ module.exports = {
         if (check.HasForeigner) return;
 
         const Activity = new Map([
+            ['DM', '1392178622571483298'],
             ['Active', '1392176693225066689'],
             ['InactiveNotice', '1392176791371649175'],
             ['Retired', '1389701442746585108'],
