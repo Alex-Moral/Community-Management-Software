@@ -1,14 +1,14 @@
-CREATE TABLE member (
-    UserID VARCHAR(18),
-    Div VARCHAR(100) DEFAULT 'None',
-    Rank VARCHAR(100) DEFAULT 'None',
-    WildWest BOOLEAN DEFAULT FALSE,
-    ArcaneOdyssey BOOLEAN DEFAULT FALSE,
-    Deepwoken BOOLEAN DEFAULT FALSE,
-    Region VARCHAR(4),
-    EventsAttended INTEGER(4),
-    LastAttendanceDate DATE,
-    LastContactDate DATE,
-    LastContantPerson VARCHAR(18) DEFAULT 'No one',
-    Comments VARCHAR(200)
-);
+create table public.member (
+  "UserID" bigint not null,
+  "Div" varchar(100) null,
+  "Rank" varchar(100) null,
+  "WildWest" boolean null,
+  "ArcaneOdyssey" boolean null,
+  "Deepwoken" boolean null,
+  "Timezone" varchar(5) null,
+  "LastAttendanceDate" date null,
+  "LastContactDate" date null,
+  "LastContactPerson" bigint null,
+  "Comments" varchar(200) null,
+  constraint member_pkey primary key ("UserID")
+) TABLESPACE pg_default;

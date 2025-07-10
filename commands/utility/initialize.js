@@ -1,5 +1,5 @@
 const { SlashCommandBuilder } = require('discord.js');
-const { db } = require('../data/db.js');
+const { db } = require('../../data/db.js');
 const path = require('path');
 
 /*const client = new Client({
@@ -43,12 +43,12 @@ async function initialize(member) {
         //a map of the names of every role member has
         const roleNames = member.roles.cache.map(r => r.name);
         //calculates the exact date thirty one days ago
-        const THIRTY_ONE_DAYS = 31 * 24 * 60 * 60 * 1000
+        const THIRTY_ONE_DAYS = 15 * 24 * 60 * 60 * 1000
         const threshold = new Date(Date.now() - THIRTY_ONE_DAYS)
             .toISOString().split('T')[0];
         //places member onto database with contact/attendance date set to 31 days ago
         //if member is already there, it will only replace the dates
-        if (!roleNames.includes('Ally')) {
+        if (!roleNames.includes('Ally') && roleNames.includes('Cross Cavalry')) {
             const { error } = await db
                 .from('member')
                 .upsert({
@@ -88,7 +88,7 @@ async function initialize(member) {
                 if (error) throw error;
             }
         //next set of if statements set up rank columns, with proper events attended number
-            if (roleNames.includes('Lord') || roleNames.includes('Captain') || roleNames.includes('Knight')) {
+            /*if (roleNames.includes('Lord') || roleNames.includes('Captain') || roleNames.includes('Knight')) {
                 const { error } = await db
                     .from('member')
                     .update({EventsAttended: 8})
@@ -131,18 +131,36 @@ async function initialize(member) {
                     .update({EventsAttended: 1, Rank: 'Recruit'})
                     .eq('UserID', member.id);
                 if (error) throw error;
-            }
+            }*/
         //same thing, but for divs
-            if (roleNames.includes('Grand Army')) {
+            if (roleNames.includes('Active')) {
                 const { error } = await db
                     .from('member')
-                    .update({Div: 'GrandArmy'})
+                    .update({Activity: 'Active'})
+                    .eq('UserID', member.id);
+                if (error) throw error;
+            } else if (roleNames.includes('DM for events')) {
+                const { error } = await db
+                    .from('member')
+                    .update({Activity: 'DM for events'})
+                    .eq('UserID', member.id);
+                if (error) throw error;
+            } else if (roleNames.includes('Inactivity Notice')) {
+                const { error } = await db
+                    .from('member')
+                    .update({Activity: 'Inactivity Notice'})
+                    .eq('UserID', member.id);
+                if (error) throw error;
+            } else if (roleNames.includes('Retired')) {
+                const { error } = await db
+                    .from('member')
+                    .update({Activity: 'Retired'})
                     .eq('UserID', member.id);
                 if (error) throw error;
             } else if (roleNames.includes('MIA')) {
                 const { error } = await db
                     .from('member')
-                    .update({Div: 'MIA'})
+                    .update({Activity: 'MIA'})
                     .eq('UserID', member.id);
                 if (error) throw error;
             }
