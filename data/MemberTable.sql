@@ -11,10 +11,10 @@ CREATE TABLE public.member (
   Deepwoken boolean,
   GameNight boolean,
   Region character varying,
+  EventsAttended smallint DEFAULT '0'::smallint,
   LastAttendanceDate date,
   LastContactDate date,
   LastContactPerson text,
-  EventsAttended smallint DEFAULT '0'::smallint,
   Activity text,
   Comments text
 );

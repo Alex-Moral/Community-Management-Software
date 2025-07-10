@@ -44,6 +44,7 @@ module.exports = {
             message +=    `Last Attendance Date: ${data.LastAttendanceDate || 'N/A'}\n`;
             message +=    `Last Contact Date: ${data.LastContactDate || 'N/A'}\n`;
             message +=    `Last Contact Person: ${ContactPerson || 'No one'}\n`;
+            message +=    `Activity: ${data.Activity || 'None'}\n`;
             message +=    `Comment: ${data.Comments || ''}`;
 
             console.log('✅ PullInfo.js functioned');
