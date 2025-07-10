@@ -25,7 +25,10 @@ module.exports = {
         for(const [DivName, DivID] of Divs)  {
             const HadRole = oldMember.roles.cache.has(DivID);
             const HasRole = newMember.roles.cache.has(DivID);
-            if(!HadRole && HasRole) {
+           if(HadRole && HasRole) continue;
+            else if(!HadRole && !HasRole) continue;
+            
+            else if(!HadRole && HasRole) {
                 try {
                     const { error } = await db
                     .from('member')
