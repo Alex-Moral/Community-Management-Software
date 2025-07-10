@@ -163,10 +163,16 @@ async function initialize(member) {
                     .update({Activity: 'MIA'})
                     .eq('UserID', member.id);
                 if (error) throw error;
+            } else {
+                const { error } = await db
+                    .from('member')
+                    .update({Activity: 'None'})
+                    .eq('UserID', member.id);
+                if (error) throw error;
             }
         }   
         console.log(member.id);
-        console.log('✅ PullInfo.js functioned');
+        console.log('✅ initialize.js functioned');
     } catch (err) {
         console.error('❌ initialize.js malfunctioned', err);
     }
