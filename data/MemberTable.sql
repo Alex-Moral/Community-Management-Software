@@ -1,14 +1,20 @@
-create table public.member (
-  "UserID" bigint not null,
-  "Div" varchar(100) null,
-  "Rank" varchar(100) null,
-  "WildWest" boolean null,
-  "ArcaneOdyssey" boolean null,
-  "Deepwoken" boolean null,
-  "Timezone" varchar(5) null,
-  "LastAttendanceDate" date null,
-  "LastContactDate" date null,
-  "LastContactPerson" bigint null,
-  "Comments" varchar(200) null,
-  constraint member_pkey primary key ("UserID")
-) TABLESPACE pg_default;
+-- WARNING: This schema is for context only and is not meant to be run.
+-- Table order and constraints may not be valid for execution.
+
+CREATE TABLE public.member (
+  UserID text NOT NULL,
+  Div character varying DEFAULT 'None'::character varying,
+  Rank character varying,
+  WildWest boolean,
+  ArcaneOdyssey boolean,
+  Deepwoken boolean,
+  Region character varying,
+  LastAttendanceDate date,
+  LastContactDate date,
+  LastContactPerson text,
+  Comments text,
+  EventsAttended smallint DEFAULT '0'::smallint,
+  GameNight boolean,
+  Activity text,
+  CONSTRAINT member_pkey PRIMARY KEY (UserID)
+);
