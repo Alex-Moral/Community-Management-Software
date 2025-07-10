@@ -18,6 +18,7 @@ module.exports = {
                 .setDescription('rank you want the member to be')
                 .setRequired(true)
                 .addChoices(
+                    { name: 'Arrival', value: 'Arrival' },
                     { name: 'Recruit', value: 'Recruit' },
                     { name: 'Militia', value: 'Militia' },
                     { name: 'Squire', value: 'Squire' },
