@@ -63,7 +63,7 @@ module.exports = {
                 return;
             }
             Message += FormatMessage(data);
-            await interaction.reply(`${Message}`);
+            //await interaction.reply(`${Message}`);
         } 
         else if (div) {
             const { data, error } = await db
@@ -80,7 +80,7 @@ module.exports = {
                 return;
             }
             Message += FormatMessage(data);
-            await interaction.reply(`${Message}`);
+            //await interaction.reply(`${Message}`);
         } 
         else if (game) {
             const { data, error } = await db
@@ -97,7 +97,7 @@ module.exports = {
                 return;
             }
             Message += FormatMessage(data);
-            await interaction.reply(`${Message}`);
+            //await interaction.reply(`${Message}`);
         }
         else {
             const { data, error } = await db
@@ -112,7 +112,9 @@ module.exports = {
                 console.error(`Error fetching member from db`);
                 return;
             }
-
+            Message += FormatMessage(data);
+            //await interaction.reply(`${Message}`);
+        }
             Message += '\n Must DM: ';
             if (game && div) {
                 const { data, error } = await db
@@ -127,7 +129,7 @@ module.exports = {
                     return;
                 }
                 Message += FormatMessage(data);
-                await interaction.reply(`${Message}`);
+                //await interaction.reply(`${Message}`);
             } else if (game) {
                 const { data, error } = await db
                     .from('member')
@@ -140,13 +142,13 @@ module.exports = {
                     return;
                 }
                 Message += FormatMessage(data);
-                await interaction.reply(`${Message}`);
+                //await interaction.reply(`${Message}`);
             }
 
+            console.log(Message);
             await interaction.reply(`${Message}`);
         }
     }
-}
 
 //data: group of people that you want to add to the output message
 //return val: all people from data processed into a string for the user to see

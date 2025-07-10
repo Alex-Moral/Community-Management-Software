@@ -1,5 +1,5 @@
 const { SlashCommandBuilder } = require('discord.js');
-const { db } = require('../../data/db.js');
+const { db } = require('../data/db.js');
 const path = require('path');
 
 /*const client = new Client({
