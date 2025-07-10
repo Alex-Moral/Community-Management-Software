@@ -19,9 +19,7 @@ module.exports = {
         if (check.HasForeigner) return;
 
         const Divs = new Map([
-            ['GrandArmy', '1275982807801532416'],
-            ['MIA', '1289380578436845568'],
-            ['Retired', '1389701442746585108']
+            ['GrandArmy', '1275982807801532416']
         ]);
 
         for(const [DivName, DivID] of Divs)  {
@@ -46,7 +44,7 @@ module.exports = {
                 try {
                     const { error } = await db
                     .from('member')
-                    .update({ 'Div': null })
+                    .update({ 'Div': 'None' })
                     .eq('UserID', check.MemberID);
 
                     if(error) throw error;
