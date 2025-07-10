@@ -112,7 +112,37 @@ module.exports = {
                 console.error(`Error fetching member from db`);
                 return;
             }
-            Message += FormatMessage(data);
+
+            Message += '\n Must DM: ';
+            if (game && div) {
+                const { data, error } = await db
+                    .from('member')
+                    .select('UserID')
+                    .eq('Div', div)
+                    .eq(game, true)
+                    .eq('Activity', 'DM')
+                    .order('LastContactDate', {ascending: true})
+                if(error) {
+                    console.error(`Error fetching member from db`);
+                    return;
+                }
+                Message += FormatMessage(data);
+                await interaction.reply(`${Message}`);
+            } else if (game) {
+                const { data, error } = await db
+                    .from('member')
+                    .select('UserID')
+                    .eq(game, true)
+                    .eq('Activity', 'DM')
+                    .order('LastContactDate', {ascending: true})
+                if(error) {
+                    console.error(`Error fetching member from db`);
+                    return;
+                }
+                Message += FormatMessage(data);
+                await interaction.reply(`${Message}`);
+            }
+
             await interaction.reply(`${Message}`);
         }
     }

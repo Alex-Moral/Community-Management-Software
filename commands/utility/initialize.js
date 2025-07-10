@@ -142,13 +142,13 @@ async function initialize(member) {
             } else if (roleNames.includes('DM for events')) {
                 const { error } = await db
                     .from('member')
-                    .update({Activity: 'DM for events'})
+                    .update({Activity: 'DM'})
                     .eq('UserID', member.id);
                 if (error) throw error;
             } else if (roleNames.includes('Inactivity Notice')) {
                 const { error } = await db
                     .from('member')
-                    .update({Activity: 'Inactivity Notice'})
+                    .update({Activity: 'InactiveNotice'})
                     .eq('UserID', member.id);
                 if (error) throw error;
             } else if (roleNames.includes('Retired')) {
