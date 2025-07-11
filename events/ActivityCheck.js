@@ -2,6 +2,7 @@ const { Events } = require('discord.js');
 const { db } = require('../data/db');
 const Vars = require('../utils/events/MemberChecks');
 const OldNew = require('../utils/events/OldNewMemberChecks');
+const { CheckOther } = require('../utils/events/CheckOther');
 const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
@@ -47,7 +48,7 @@ module.exports = {
                 }
                 break;
             }
-            else if(HadRole && !HasRole) {
+            else if(HadRole && !HasRole && CheckOther(oldMember, Activity, RoleID)) {
                 try {
                     const { error } = await db
                     .from('member')
