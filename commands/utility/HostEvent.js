@@ -81,7 +81,6 @@ module.exports = {
 
         await interaction.reply({ content: EventMessage });
 
-        //supabase stuff needs A LOT of error handling
         try {
             let Promotions = ``;
             let PromotedPeople = 0;
@@ -134,7 +133,6 @@ module.exports = {
         }
     }
 };
-
 
 //people: user inputted group from the / command
 //msg: message you want to add to your existing message
