@@ -30,9 +30,9 @@ module.exports = {
         for(const [Name, RoleID] of Activity)  {
             const HadRole = oldMember.roles.cache.has(RoleID);
             const HasRole = newMember.roles.cache.has(RoleID);
+            
             if(HadRole && HasRole) continue;
             else if(!HadRole && !HasRole) continue;
-            
             else if(!HadRole && HasRole) {
                 try {
                     const { error } = await db

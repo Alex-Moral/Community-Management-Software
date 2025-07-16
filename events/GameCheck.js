@@ -27,9 +27,9 @@ module.exports = {
         for(const [gameName, roleId] of games) {
             const HadRole = oldMember.roles.cache.has(roleId);
             const HasRole = newMember.roles.cache.has(roleId);
+
             if(HadRole && HasRole) continue;
             else if(!HadRole && !HasRole) continue;
-            
             else if(!HadRole && HasRole) {
                 try {
                     const { error } = await db
