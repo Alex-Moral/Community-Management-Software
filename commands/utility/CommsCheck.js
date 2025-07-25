@@ -23,7 +23,8 @@ module.exports = {
                     { name: 'arcane-odyssey', value: 'ArcaneOdyssey' },
                     { name: 'deepwoken', value: 'Deepwoken' },
                     { name: 'the-wild-west', value: 'WildWest' },
-                    { name: 'game-night', value: 'GameNight' }
+                    { name: 'game-night', value: 'GameNight' },
+                    { name: 'rogueblox', value: 'Rogueblox'}
                 ))
 
     .addStringOption(option =>

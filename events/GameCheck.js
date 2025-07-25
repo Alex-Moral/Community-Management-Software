@@ -21,7 +21,8 @@ module.exports = {
         const games = new Map([
             ['ArcaneOdyssey', '1266097155421241498'],
             ['Deepwoken', '1266097152480776242'],
-            ['WildWest', '1266097154087452743']
+            ['WildWest', '1266097154087452743'],
+            ['Rogueblox', '1266097150379429961']
         ]);
 
         for(const [gameName, roleId] of games) {

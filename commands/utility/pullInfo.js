@@ -39,6 +39,7 @@ module.exports = {
             message +=    `Plays Wild West: ${data.WildWest || 'false'}\n`;
             message +=    `Plays Arcane Odyssey: ${data.ArcaneOdyssey || 'false'}\n`;
             message +=    `Plays Deepwoken: ${data.Deepwoken || 'false'}\n`;
+            message +=    `Plays Rogueblox: ${data.Rogueblox || 'false'}\n`;
             message +=    `Region: ${data.Region || 'N/A'}\n`;
             message +=    `Events Attended: ${data.EventsAttended}\n`;
             message +=    `Last Attendance Date: ${data.LastAttendanceDate || 'N/A'}\n`;
