@@ -1,6 +1,10 @@
 const { db } = require('../../data/db.js');
 const Vars = require('./MemberChecks.js');
 
+//oldMember: oldMember variable passed in the event
+//Map: Hash Map that holds all the Role Names and IDs
+//Role: Role you are checking to exclude
+//Purpose: Check if your member has any other roles in the map besides the one that you passed
 function CheckOther(oldMember, Map, Role) {
     for (const [RoleName, RoleID] of Map) {
         const HadRole = oldMember.roles.cache.has(RoleID);
@@ -9,6 +13,11 @@ function CheckOther(oldMember, Map, Role) {
     return true;
 };
 
+//Column: Name of the column you want to change in supabase
+//Map: Hash Map that holds all the Role Names and IDs
+//oldMember: oldMember variable passed in the event
+//newMember: newMember variable passed in the event
+//Purpose: update the member's data in supabase to match their roles on discord
 async function AssignRole(Column, Map, oldMember, newMember) {
     const check = Vars(newMember);
 
@@ -49,6 +58,6 @@ async function AssignRole(Column, Map, oldMember, newMember) {
             break;
         }
     }
- }
+}
 
 module.export = AssignRole;
