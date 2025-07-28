@@ -25,6 +25,10 @@ module.exports = {
             ['Rogueblox', '1266097150379429961']
         ]);
 
+        //we don't use the function here because 
+        //it uses the keys in the map as the column name
+        //and its a boolean value instead of a string 
+        //like all the files
         for(const [gameName, roleId] of games) {
             const HadRole = oldMember.roles.cache.has(roleId);
             const HasRole = newMember.roles.cache.has(roleId);

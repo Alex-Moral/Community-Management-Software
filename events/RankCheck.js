@@ -1,8 +1,7 @@
 const { Events } = require('discord.js');
-const { db } = require('../data/db');
+const { AssignRole } = require('../utils/events/CheckForRole.js');
 const Vars = require('../utils/events/MemberChecks');
 const OldNew = require('../utils/events/OldNewMemberChecks');
-const { CheckOther } = require('../utils/events/CheckOther');
 const path = require('path');
 
 console.log(`${path.basename(__filename)} Loaded!`);
@@ -29,42 +28,6 @@ module.exports = {
             ['Lord', '1123002619766513674']
         ]);
 
-        for(const [RankName, RankID] of Ranks)  {
-            const HadRole = oldMember.roles.cache.has(RankID);
-            const HasRole = newMember.roles.cache.has(RankID);
-            
-            if(HadRole && HasRole) continue;
-            else if(!HadRole && !HasRole) continue;
-            else if(!HadRole && HasRole) {
-                try {
-                    const { error } = await db
-                    .from('member')
-                    .update({ 'Rank': RankName })
-                    .eq('UserID', check.MemberID);
-
-                    if(error) throw error;
-                    console.log(`${check.MemberName} now has ${RankName} role`);
-                }
-                catch (err) {
-                    console.error(`${RankName} was not added to ${check.MemberName}`, err);
-                }
-                break;
-            }
-            else if(HadRole && !HasRole && CheckOther(oldMember, Ranks, RankID)) {
-                try {
-                    const { error } = await db
-                    .from('member')
-                    .update({ 'Rank': 'None' })
-                    .eq('UserID', check.MemberID);
-
-                    if(error) throw error;
-                    console.log(`${RankName} has been removed from ${check.MemberName}`);
-                }
-                catch (err) {
-                    console.error(`${RankName} was not removed from ${check.MemberName}:`, err);
-                }
-                break;
-            }
-        }
+       await AssignRole('Rank', Ranks, oldMember, newMember);
     }
 }
