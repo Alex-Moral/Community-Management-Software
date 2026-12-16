@@ -1,5 +1,5 @@
 # Comunity Management Bot
-A utility Discord bot designed to help CCC lords manage user information, automate role-based tracking, and streamline communication.
+A utility Discord bot designed to help server leaders manage user information, automate role-based tracking, and streamline communication.
 
 # Features
 ### Automatic Member Tracking
